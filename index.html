@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>순천향대학교 글로벌경영대학(GBS)</title>
+<meta name="claude:search" content="순천향대학교 글로벌경영대학(GBS) 학생 안내 웹사이트입니다. 학생이 GBS 졸업요건(교과 이수, 외국어 졸업점수 35점, Study Abroad)과 공인어학성적·Study Abroad 대체제도를 확인하고, 점수 계산기, 자격증 그룹 검색, 학과별 이수학점, 공지사항, 자주 묻는 질문, 규정 자료실을 이용합니다. 흰 바탕에 짙은 청록색 띠를 쓴 깔끔한 대학 안내 사이트 형태입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 졸업 점검표 — 재학생이 휴대폰으로 GBS 졸업요건과 기한을 확인하는 안내서
+   기억할 한 가지: 홈의 점검표 카드와 빨간 D-day. 나머지는 조용하게
+   색: 흰 바탕, 잉크 #1a1d23, 코발트 #2343c4, 코발트 옅은색 #eef1fa, 기한 빨강 #d92d3a
+   글꼴: Pretendard 한 가지, 숫자는 고정폭 */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1a1d23;--muted:#5e6573;--rule:#e2e5ec;--soft:#eef1fa;--teal:#2343c4;--band:#1d3aa8;--accent:#d92d3a;--ok:#137a4a;--teal-fill:#2343c4;--accent-fill:#d92d3a;--accent-14:#fae2e3;--accent-35:#f2b6ba;--accent-6:#fdf2f3;--ink-25:#c6c6c8;--teal-22:#cfd6f2;--teal-30:#bdc7ed}
+@media (prefers-color-scheme:dark){:root{--bg:#11131a;--ink:#e9ebf2;--muted:#a2a9b8;--rule:#262a36;--soft:#181c2a;--teal:#8ea4ff;--band:#1a2a6e;--accent:#ff6b74;--ok:#5bd394;--teal-fill:#2f4bd0;--accent-fill:#c42a36;--accent-14:#321f27;--accent-35:#64323a;--accent-6:#1f181f;--ink-25:#474950;--teal-22:#2c334c;--teal-30:#363e5f}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hdh,158px) + 12px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:hidden;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{line-height:1.3;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:700}
+a{color:var(--teal)}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.test{background:#1a1d23;color:#fff;font-size:14px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.hd{display:flex;align-items:center;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.02em;padding-block:12px}
+.brand i{font-style:normal;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--teal);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule)}
+nav>.mi{position:relative;flex:none}
+nav a.top{display:block;text-decoration:none;color:var(--ink);padding:12px 14px;font-size:15px;white-space:nowrap}
+nav a.top:hover{color:var(--teal)}
+nav a.top[aria-current=page]{color:var(--teal);font-weight:700;box-shadow:inset 0 -3px var(--teal)}
+.dd{display:none}
+.subnav{display:none;background:var(--soft);border-bottom:1px solid var(--rule)}
+.subnav.on{display:block}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 14px;white-space:nowrap}
+.subnav a[aria-current=page]{color:var(--teal);font-weight:700}
+@media(min-width:1100px){nav{overflow:visible}.mi:hover .dd,.mi:focus-within .dd{display:block;position:absolute;top:100%;left:0;min-width:200px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:6px;z-index:20}.dd a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}.dd a:hover{background:var(--soft);color:var(--teal)}}
+@media(max-width:860px){nav.open{max-height:calc(100dvh - var(--hdh,120px));overflow-y:auto}}
+.mbtn{display:none}
+@media(max-width:860px){.hd{justify-content:space-between;gap:12px}.brand{font-size:15px;gap:8px}.brand i{width:32px;height:32px;font-size:12px}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:15px;font-weight:700;cursor:pointer;flex:none}.bars{width:18px;height:12px;background:linear-gradient(var(--ink) 0 0) top/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) center/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) bottom/100% 2px no-repeat}nav{display:none;flex-direction:column;overflow:visible;padding-bottom:8px}nav.open{display:flex}nav>.mi{width:100%}nav a.top{padding:14px 2px;border-bottom:1px solid var(--rule);white-space:normal}nav a.top[aria-current=page]{background:var(--soft);padding-inline:12px;border-radius:8px}.mi .dd{display:block;padding:4px 0 8px 16px;border-bottom:1px solid var(--rule)}.dd a{display:block;padding:10px 2px;text-decoration:none;color:var(--ink);font-size:15px}}
+</style>
+<div class="test" id="testbar">테스트용 시안입니다.</div>
+<header>
+  <div class="wrap hd"><a class="brand" href="#home">순천향대학교 글로벌경영대학(GBS)</a><button type="button" class="mbtn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>메뉴</button></div>
+  <div class="wrap"><nav id="nav" aria-label="주 메뉴">
+    <div class="mi"><a class="top" href="#home" data-g="home">홈</a></div>
+    <div class="mi"><a class="top" href="#requirements" data-g="req">GBS 졸업요건 안내</a>
+      <div class="dd"><a href="#requirements">졸업요건 안내</a><a href="#calculator">외국어 졸업점수 계산기</a><a href="#certificates">자격증 찾기</a><a href="#departments">학과별 이수학점</a></div></div>
+    <div class="mi"><a class="top" href="#substitution" data-g="substitution">공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도 안내</a></div>
+    <div class="mi"><a class="top" href="#retake" data-g="retake">GBS 교과목 재수강 제도 안내</a></div>
+    <div class="mi"><a class="top" href="#notices" data-g="notices">공지사항</a></div>
+    <div class="mi"><a class="top" href="#qna" data-g="qna">FAQ</a></div>
+    <div class="mi"><a class="top" href="#documents" data-g="documents">규정 자료실</a></div>
+  </nav></div>
+  <div class="subnav" id="subnav"><div class="wrap"><a href="#requirements">졸업요건 안내</a><a href="#calculator">외국어 졸업점수 계산기</a><a href="#certificates">자격증 찾기</a><a href="#departments">학과별 이수학점</a></div></div>
+</header>
+
+<main id="main">
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--bg);border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:clamp(32px,5vw,64px);align-items:start}
+.hero .wrap>div:first-child{padding-top:clamp(0px,3vw,40px)}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.2}
+.hero p{font-size:17px;color:var(--muted);margin:18px 0 26px;max-width:32em}
+.check{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:0 1px 2px rgba(17,19,26,.05),0 14px 32px -20px rgba(17,19,26,.22)}
+.dday{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;padding:18px 22px;background:var(--accent-fill);color:#fff;text-decoration:none}
+.dday b{grid-row:span 2;font-size:clamp(36px,5vw,48px);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday span{font-size:14px;opacity:.92}
+.dday strong{font-size:16px;font-weight:600}
+.ctitle{padding:16px 22px 4px;font-size:15px;font-weight:600;color:var(--muted)}
+.sumband{background:var(--soft)}
+.sumwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,48px);align-items:center}
+.sumwrap h2{font-size:clamp(22px,2.6vw,28px)}
+.sumwrap p{color:var(--muted);margin:12px 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;background:var(--teal-fill);color:#fff}
+.btn.light{background:#fff;color:#0b5d63}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.line{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sumcard{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(18px,3vw,28px);border:1px solid var(--rule)}
+.sumtotal{font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sumtotal small{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
+.sumcard h3{font-size:16px;font-weight:600;color:var(--muted)}
+.big{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:20px;font-weight:600;color:var(--muted);margin-left:4px}
+.stack{position:relative;height:48px;margin:20px 0 34px;display:flex;border-radius:6px;overflow:visible;background:var(--soft)}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;transition:width .4s}
+.seg:first-child{border-radius:6px 0 0 6px}
+.goal{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--ink)}
+.goal span{position:absolute;top:100%;left:0;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;padding-top:4px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.legend li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.legend b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sample{font-size:13px;color:var(--muted);margin-top:10px}
+.pillars{display:grid;padding:0 22px 8px}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px 0;border-top:1px solid var(--rule)}
+.pillar:first-child{border-top:0}
+.pillar .box{width:22px;height:22px;margin-top:2px;border:2px solid var(--teal);border-radius:5px}
+.pillar h3{font-size:17px}
+.pillar p{margin:4px 0 2px;color:var(--ink);font-size:15px}
+.pillar .big{color:var(--teal);font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:right;white-space:nowrap}
+.pillar .big small{font-size:15px;font-weight:600;color:var(--teal);margin-left:1px}
+.basis{font-size:13px;color:var(--muted)}
+.warn{border:1px solid var(--accent-35);background:var(--accent-6);padding:16px 20px;border-radius:10px;margin:28px 0}
+.warn b{color:var(--accent)}
+.sec{padding-block:clamp(28px,4vw,52px)}
+.sec h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.links a span{color:var(--muted);font-size:14px;display:block}
+.links a:hover{color:var(--teal)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--rule);padding:14px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--teal);margin-right:8px;white-space:nowrap}
+.tag.must{background:var(--accent-14);color:var(--accent)}
+.tag.ex{background:transparent;border:1px solid var(--rule);color:var(--muted)}
+.date{font-size:14px;color:var(--muted);white-space:nowrap}
+@media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.sumwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pillars,.ctitle{padding-inline:16px}.dday{padding:16px}.pillar{grid-template-columns:minmax(0,1fr) auto}}
+</style>
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>졸업 전에 GBS 졸업요건 세 가지를 확인하세요</h1>
+        <p>글로벌경영대학 학생은 소속 학과의 전공 학점 이수와 함께 GBS 공통 교육과정 26학점, 글로벌비즈니스조사(Study Abroad)를 모두 이수하고 GBS 졸업요건을 제출해야 졸업할 수 있습니다.</p>
+        <div class="btns"><a class="btn" href="#requirements">졸업요건 자세히 보기</a><a class="btn line" href="#calculator">내 점수 계산하기</a></div>
+      </div>
+      <div class="check" aria-label="GBS 졸업 점검표">
+        <a class="dday" id="dday" href="#r-doc"></a>
+        <div class="ctitle">GBS 졸업 점검표</div>
+        <div class="pillars" id="pillars"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sumband">
+    <div class="wrap sumwrap">
+      <div>
+        <h2>외국어 졸업점수는 합산해서 35점이면 됩니다</h2>
+        <p>어학성적 배점에 자격증, 인턴십, 취업상담 같은 대체인정 항목 점수를 더할 수 있습니다. 대체인정 항목만으로 35점을 채워도 됩니다.</p>
+        <a href="#r-sub">대체인정 항목 보기</a>
+      </div>
+      <div class="sumcard" aria-label="외국어 졸업점수 합산 예시">
+        <div class="sumtotal" id="hTotal">36<small>/ 35점</small></div>
+        <div class="stack" id="hStack"></div>
+        <ul class="legend" id="hLegend"></ul>
+        <div class="sample">예시 계산입니다. 본인 점수는 점수 계산기에서 확인하세요.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="warn"><b>꼭 알아두세요.</b> 졸업이수학점을 모두 채웠더라도 GBS 졸업요건을 충족하지 못하거나 증빙서류를 기한 안에 제출하지 않으면 <b>수료생</b>으로 처리됩니다. <br><b id="homeDeadline"></b> <a href="#r-doc">제출 방법 보기</a></div>
+  </div>
+  <div class="wrap sec gc" id="common" style="padding-top:8px">
+    <h2>GBS 공통 교육과정</h2>
+    <p style="margin:0;color:var(--muted)">글로벌경영대학 학생이 공통으로 이수하는 교과목, Study Abroad, 예외 적용 기준입니다.</p>
+    <div class="toc"><a href="#r-course">교과 이수</a><a href="#r-sa">Study Abroad</a><a href="#r-ex">예외 적용</a></div>
+    <div class="blk" id="r-course"><h3 class="bt">교과 이수 26학점</h3><p class="lead">선택교양 10학점과 학과기초 16학점을 모두 이수해야 합니다.</p>
+      <div class="scroll"><table class="st"><thead><tr><th>구분</th><th>교과목</th><th class="n">학점</th></tr></thead><tbody id="tCourse"></tbody><tfoot><tr><td colspan="2">합계</td><td class="n">26</td></tr></tfoot></table></div>
+      <div class="callout" id="courseScope" style="margin:16px 0 4px"></div>
+    </div>
+
+    <div class="blk" id="r-sa"><h3 class="bt">Study Abroad 1개 이상 참여</h3><p class="lead">아래 프로그램 중 1개 이상에 반드시 참여해야 합니다.</p>
+      <div class="grid3" id="saList"></div>
+      <ul class="notes" id="saRules"></ul>
+      <div class="callout">교환학생·어학연수로 글로벌비즈니스조사(Study Abroad)를 대체하는 방법은 <a href="#s-gbr">글로벌비즈니스조사 대체 제도</a>를 확인하세요.</div>
+    </div>
+
+    <div class="blk" id="r-ex"><h3 class="bt">예외 적용</h3><p class="lead">예외 적용은 졸업요건 심사위원회에서 심의합니다. 해당하는 학생은 학사지원팀에 문의하세요.</p>
+      <div class="scroll"><table class="st"><thead><tr><th>대상</th><th>내용</th><th>근거</th></tr></thead><tbody id="tEx"></tbody></table></div>
+    </div>
+  </div>
+  <div class="wrap sec" style="padding-top:8px">
+    <h2>무엇을 찾으세요?</h2>
+    <ul class="links">
+      <li><a href="#requirements"><div>GBS 졸업요건 안내<span>제출 방법·기한, 외국어 졸업점수, 대체인정 항목</span></div></a></li>
+      <li><a href="#calculator"><div>외국어 졸업점수 계산기<span>어학성적과 대체항목을 넣으면 합산 점수 확인</span></div></a></li>
+      <li><a href="#certificates"><div>자격증 그룹 찾기<span>내 자격증이 몇 그룹, 몇 점인지 검색</span></div></a></li>
+      <li><a href="#departments"><div>학과별 이수학점<span>입학년도별 전공기초·전공·졸업학점</span></div></a></li>
+      <li><a href="#substitution"><div>공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도<span>어학성적 수강 대체, 교환학생·어학연수 이수 대체</span></div></a></li>
+      <li><a href="#retake"><div>GBS 교과목 재수강 제도<span>비즈니스외국어·외국어회화 재수강 신청</span></div></a></li>
+      <li><a href="#qna"><div>FAQ<span>자주 묻는 질문과 답변</span></div></a></li>
+      <li><a href="#documents"><div>규정 자료실<span>졸업요건 운영 지침 등 원문</span></div></a></li>
+    </ul>
+  </div>
+  <div class="wrap sec cols" style="padding-top:0">
+    <div><h2>공지사항</h2><ul class="list" id="hNotices"></ul><p><a href="#notices">공지사항 전체 보기</a></p></div>
+    <div><h2>자주 묻는 질문</h2><ul class="list" id="hFaq"></ul><p><a href="#qna">질문 전체 보기</a></p></div>
+  </div>
+</section>
+
+<style>
+.ptitle{padding-block:clamp(28px,4vw,48px) 8px}
+.ptitle h1{font-size:clamp(30px,4vw,42px)}
+.ptitle p{color:var(--muted);margin:10px 0 0;max-width:48em}
+.toc{display:flex;gap:6px 22px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.toc a{flex:none;font-size:15px;font-weight:600;padding:6px 0;color:var(--teal);white-space:nowrap;text-underline-offset:4px;text-decoration-thickness:1px}
+.toc a:hover{text-decoration-thickness:2px}
+.blk{padding-block:clamp(24px,3.5vw,40px);border-bottom:1px solid var(--rule)}
+.blk h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.blk>p.lead{margin:0 0 18px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;background:var(--soft);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:800}
+.notes{margin:16px 0 0;padding-left:20px}
+@media(max-width:600px){.st tfoot tr{display:flex;justify-content:space-between;padding-block:10px}.st tfoot td{padding:0}.st tfoot td::before{content:none}}
+th.grp{text-align:center;border-bottom:1px solid var(--rule);border-left:2px solid var(--bg)}
+.gc h3.bt{font-size:clamp(20px,2.4vw,24px);margin-bottom:6px}
+.gc .blk:last-child{border-bottom:0}
+.notes li{margin:6px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--teal-fill);border-color:var(--teal-fill);color:#fff;font-weight:700}
+.pts{display:inline-block;min-width:3.2em;font-weight:800;color:var(--teal)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px}
+.item{border-top:2px solid var(--teal);padding:12px 0 18px}
+.item b{display:block;margin-bottom:4px}
+.ptitle .faqask,.faqask{margin:14px 0 0;padding:14px 18px;border:1px solid var(--teal-30);background:var(--soft);border-radius:10px;color:var(--ink);font-weight:700;font-size:17px}
+.docg{border:1px solid var(--rule);border-radius:14px;margin-top:20px;overflow:hidden}.docg h2{font-size:18px;padding:16px 20px;background:var(--soft);border-bottom:1px solid var(--rule)}.docg ul{list-style:none;margin:0;padding:0}.docg li+li{border-top:1px solid var(--rule)}.docg a,.docg li>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:600}.docg a:hover{background:var(--soft)}.docg em{flex:none;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px;font-weight:600;color:var(--teal)}.docg em.wait{color:var(--muted);font-weight:500}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 12px}.dhead h2{font-size:24px}.dlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);font-size:15px;font-weight:600;text-decoration:none}.dlink:hover{background:var(--soft)}.dlink[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.callout{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:16px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.st thead{display:none}.st tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.st td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.st td::before{content:attr(data-l);color:var(--muted);text-align:left;flex:none;max-width:45%}}
+</style>
+
+<section class="view" id="v-requirements">
+  <div class="wrap">
+    <div class="ptitle"><h1>GBS 졸업요건 안내</h1><p>글로벌경영대학 7개 학과(경영학과 성인학습자 별도반 제외) 재학생에게 적용됩니다.</p></div>
+    <div class="toc"><a href="#r-doc">제출 방법·기한</a><a href="#r-lang">외국어 배점표</a><a href="#r-sub">대체인정 항목</a></div>
+
+    <div class="blk" id="r-doc"><h2>1. 졸업요건 제출(등록) 방법과 기한</h2><p class="lead">요건을 증명하는 서류를 기한 안에 포털에 등록해야 인정됩니다. 기한 안에 등록하지 않으면 졸업이수학점을 채웠더라도 <b>수료생</b>으로 처리됩니다.</p>
+      <div class="term" id="gsTerm"></div>
+      <dl class="kv"><dt>제출 대상</dt><dd id="gsTarget"></dd><dt>제출 방법</dt><dd id="gsMethod"></dd></dl>
+      <div class="callout" id="gsFile" style="margin-top:4px"></div>
+      <h3 class="h3">제출(등록) 서류</h3>
+      <div class="scroll"><table class="st"><thead><tr><th>항목</th><th>제출 서류</th></tr></thead><tbody id="gsDocs"></tbody></table></div>
+      <p id="gsLang" style="margin:14px 0 0"></p>
+      <h3 class="h3">유의사항</h3><ul class="notes" id="gsCautions"></ul>
+      <div class="warn" id="gsWarn"></div>
+      <p class="basis" id="gsContact"></p>
+    </div>
+
+    <div class="blk" id="r-lang"><h2>2. 외국어 졸업점수 35점</h2><p class="lead">[별첨1] 외국어 점수 배점표의 점수와 3번 대체인정 항목 점수를 합산해 35점을 채우면 됩니다. 대체인정 항목만으로 채워도 됩니다.</p>
+      <div class="tabs" id="langTabs" role="group" aria-label="언어 선택"></div>
+      <div class="scroll"><table id="tLang"></table></div>
+      <ul class="notes" id="langRules"></ul>
+    </div>
+
+    <div class="blk" id="r-sub" style="border-bottom:0"><h2>3. 외국어 점수 대체인정 항목</h2><p class="lead">[별첨2] 아래 항목의 점수를 외국어 졸업점수에 합산할 수 있습니다.</p>
+      <div class="scroll"><table class="st"><thead><tr><th>항목</th><th class="n">배점</th><th>인정 조건</th><th>제출서류</th></tr></thead><tbody id="tSub"></tbody></table></div>
+      <div class="callout">자격증 그룹은 <a href="#certificates">자격증 그룹 찾기</a>에서 검색할 수 있습니다. 목록에 없는 자격증은 졸업요건 심사위원회에서 그룹과 배점을 정합니다.</div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding-block:20px 48px;align-items:start}
+.panel{border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.5vw,24px);margin-bottom:18px}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel p.h{margin:0 0 14px;color:var(--muted);font-size:14px}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+select,input[type=number],input[type=search]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--ink-25);border-radius:8px;background:var(--bg);font-size:16px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr) 44px;gap:8px;align-items:end;padding:10px 0;border-top:1px solid var(--rule)}
+.lrow .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.lrow .pt{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.icon{width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);cursor:pointer;font-size:20px;line-height:1}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.srow .lab{flex:1}
+.srow .lab small{display:block;color:var(--muted);font-size:13px}
+.step{display:flex;align-items:center;gap:4px}
+.step output{min-width:2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.chk{width:24px;height:24px;accent-color:#0b5d63}
+.res{position:sticky;top:calc(var(--hdh,158px) + 12px)}
+.res .big{color:var(--teal)}
+.res .big.ok{color:var(--ok)}
+.verdict{font-weight:700;font-size:18px;margin:6px 0 0}
+.msgs{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+.msgs li{padding:10px 12px;border-radius:8px;background:var(--soft);margin-top:6px}
+.mbar{display:none}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}.mbar{display:flex;position:sticky;top:var(--hdh,0);z-index:5;justify-content:space-between;align-items:center;background:var(--band);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700}}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr) 44px}.lrow>div:nth-child(2),.lrow>div:nth-child(3){grid-column:1/2}.lrow .icon{grid-row:1;grid-column:2}}
+</style>
+
+<section class="view" id="v-calculator">
+  <div class="wrap">
+    <div class="ptitle"><h1>외국어 졸업점수 계산기</h1><p>어학성적과 대체인정 항목을 넣으면 합산 점수를 계산합니다. 참고용 모의 계산이며, 최종 인정 여부는 서류 심사로 결정됩니다.</p></div>
+    <div class="mbar" id="mbar"><span>합산 점수</span><span id="mTotal">0 / 35점</span></div>
+    <div class="calc">
+      <div>
+        <div class="panel">
+          <h2>어학성적</h2><p class="h">같은 언어는 가장 높은 점수 하나만 계산됩니다.</p>
+          <label for="myLang">나의 GBS 선택 외국어</label>
+          <select id="myLang"></select>
+          <div id="langRows" style="margin-top:14px"></div>
+          <button class="btn line" id="addLang" type="button" style="margin-top:10px">+ 어학성적 추가</button>
+        </div>
+        <div class="panel">
+          <h2>대체인정 항목</h2><p class="h">해당하는 항목의 개수나 횟수를 입력하세요.</p>
+          <div id="subRows"></div>
+        </div>
+        <div class="btns"><button class="btn line" id="reset" type="button">모두 지우기</button><button class="btn line" id="example" type="button">예시 값 넣기</button></div>
+      </div>
+      <div class="res panel" aria-live="polite">
+        <h3 style="font-size:16px;color:var(--muted);font-weight:600">합산 점수</h3>
+        <div class="big" id="cTotal">0<small>/ 35점</small></div>
+        <p class="verdict" id="cVerdict"></p>
+        <div class="stack" id="cStack"></div>
+        <ul class="legend" id="cLegend"></ul>
+        <ul class="msgs" id="cMsgs"></ul>
+        <p class="sample">처음 화면에는 예시 값이 들어 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.filters input{max-width:420px;flex:1 1 16em}
+.cgroup{padding-block:18px;border-top:1px solid var(--rule)}
+.cgroup h2{font-size:20px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.cgroup h2 .pts{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px;background:var(--bg)}
+mark{background:var(--teal-22);color:inherit;border-radius:3px}
+.empty{color:var(--muted);padding:24px 0}
+</style>
+
+<section class="view" id="v-certificates">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>자격증 그룹 찾기</h1><p>졸업요건 운영 지침 [별첨3] 자격증 목록입니다. 그룹별로 복수 인정되며 1그룹 35점, 2그룹 18점, 3그룹 12점입니다.</p></div>
+    <div class="filters"><input type="search" id="certQ" placeholder="자격증 이름 검색 (예: 컴퓨터활용능력)" aria-label="자격증 검색"><div class="tabs" id="certTabs" style="margin:0"></div></div>
+    <div id="certList"></div>
+    <div class="callout">목록에 없는 자격증은 졸업요건 심사위원회에서 그룹과 배점을 결정합니다. 학사지원팀에 문의하세요.</div>
+  </div>
+</section>
+
+<section class="view" id="v-departments">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>학과별 이수학점</h1><p style="font-weight:700;color:var(--accent)">상세한 이수기준은 대학포털의 '개인별졸업진도관리' 메뉴를 참고하세요.</p><p>학과별 교육과정 이수준칙 기준입니다. 모든 학과의 졸업이수학점은 130학점이며, 교양은 기초교양 13 + 중핵교양 9 + 선택교양(GBS) 10 = 32학점입니다. 경영학과 성인학습자별도반은 교양 기준이 달라 해당 탭에 따로 표시합니다.</p></div>
+    <div class="tabs" id="deptTabs" role="group" aria-label="학과 선택" style="margin-top:18px"></div>
+    <div class="dhead"><h2 id="deptName"></h2><a id="deptLink" class="dlink" target="_blank" rel="noopener noreferrer" hidden>학과 홈페이지 바로가기<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">(새 탭에서 열림)</span></a></div>
+    <div class="scroll"><table class="st"><thead id="deptHead"></thead><tbody id="tDept"></tbody></table></div>
+    <ul class="notes" id="deptNotes"></ul>
+    <p class="basis" style="margin:10px 0 0">주전공 합계는 전공기초 + 전공필수 + 전공선택이며, 심화(추가이수) 학점은 포함하지 않았습니다.</p>
+    <div class="callout">GBS 학과기초 16학점(경영학개론, 경제학개론, 회계원리, 글로벌비즈니스조사, 비즈니스외국어)은 전공기초 학점에 포함됩니다(경영학과 성인학습자별도반 제외). 표에 없는 입학년도와 세부 교과목은 소속 학과에 문의하세요.</div>
+  </div>
+</section>
+
+<style>
+.term{border:2px solid var(--accent);border-radius:14px;overflow:hidden;margin:4px 0 22px}
+.term .th{background:var(--accent-fill);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.term .th b{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em}
+.term .th span{font-size:15px;opacity:.95}
+.term dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0;padding:16px 18px}
+.term dt{font-weight:700}
+.term dd{margin:0;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.term ul{margin:0;padding:0 18px 16px 36px;font-size:15px}
+.term .src{padding:0 18px 14px;font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.stp{border:1px solid var(--rule);border-radius:10px;padding:12px;position:relative;background:var(--bg)}
+.stp b{display:block;font-size:15px}
+.stp .w{font-size:14px;color:var(--teal);font-weight:600;margin:4px 0}
+.stp .who{font-size:13px;color:var(--muted)}
+.stp i{position:absolute;top:8px;right:10px;font-style:normal;font-weight:800;color:var(--teal);font-size:13px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:12px 0}
+.kv dt{font-weight:700;color:var(--muted)}.kv dd{margin:0}
+.h3{font-size:18px;margin:26px 0 10px}
+details.man{border:1px solid var(--rule);border-radius:10px;padding:0 16px;margin-top:16px}
+details.man summary{cursor:pointer;padding:14px 0;font-weight:700}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.term dl,.kv{grid-template-columns:minmax(0,1fr);gap:2px 0}.term dd,.kv dd{margin-bottom:8px}}
+</style>
+
+<section class="view" id="v-substitution">
+  <div class="wrap">
+    <div class="ptitle"><h1>공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도 안내</h1><p>공인어학성적으로 GBS 교과목 수업을 대체하는 제도와, 교환학생·어학연수 이수로 글로벌비즈니스조사(Study Abroad)를 대체하는 제도입니다. 신청기간은 학기마다 바뀌니 상단의 학기 표시를 꼭 확인하세요.</p></div>
+    <div class="toc"><a href="#s-waiver">공인어학성적 우수자 수강 대체</a><a href="#s-gbr">글로벌비즈니스조사 이수 대체</a></div>
+
+    <div class="blk" id="s-waiver"><h2>1. 공인어학성적 우수자 수강 대체 제도</h2><p class="lead">재학 중 기준 이상의 공인어학성적을 받으면 비즈니스외국어·비즈니스외국어회화를 다른 과목으로 대체 이수할 수 있습니다.</p>
+      <div class="term" id="wTerm"></div>
+      <dl class="kv"><dt>신청 대상</dt><dd id="wTarget"></dd><dt>신청 방법</dt><dd id="wMethod"></dd><dt>첨부서류</dt><dd id="wDocs"></dd></dl>
+      <ul class="notes" id="wDocNotes"></ul>
+      <h3 class="h3">진행 절차</h3>
+      <div class="steps" id="wSteps"></div>
+      <h3 class="h3">대체 과목</h3>
+      <div class="scroll"><table class="st"><thead><tr><th>구분</th><th>대체 가능 과목</th><th>비고</th></tr></thead><tbody id="wSubj"></tbody></table></div>
+      <p id="wSubjNote" style="margin:12px 0 0"></p>
+      <ul class="notes" id="wChanges"></ul>
+      <h3 class="h3">수강 대체 이수 기준 점수</h3>
+      <div class="scroll"><table class="st"><thead><tr><th>언어</th><th>대체 대상</th><th>기준 점수</th></tr></thead><tbody id="wScores"></tbody></table></div>
+      <p class="basis" style="margin-top:8px">각 언어별 시험 중 모의시험 성적은 제외합니다.</p>
+      <h3 class="h3">수강신청 학기별 대체 가능 과목 수</h3>
+      <p style="margin:0 0 12px;color:var(--muted)">이수 학기에서 자유학기는 제외합니다. 본인 입학년도를 고르세요.</p>
+      <div class="tabs" id="wCohort" role="group" aria-label="입학년도 기준"></div>
+      <div class="cols">
+        <div><b>비즈니스외국어</b> <span class="basis">(영어/일본어/중국어, 전공선택 이수)</span><div class="scroll" style="margin-top:8px"><table class="st"><thead><tr><th>수강신청 학기</th><th>이수기준</th><th class="n">대체과목</th><th class="n">대체학점</th></tr></thead><tbody id="wBiz"></tbody></table></div></div>
+        <div><b>비즈니스외국어회화</b> <span class="basis">(영어/일본어/중국어, 교양 이수)</span><div class="scroll" style="margin-top:8px"><table class="st"><thead><tr><th>수강신청 학기</th><th>이수기준</th><th class="n">대체과목</th><th class="n">대체학점</th></tr></thead><tbody id="wConv"></tbody></table></div></div>
+      </div>
+      <h3 class="h3">유의사항</h3>
+      <ul class="notes" id="wCautions"></ul>
+      <details class="man"><summary>차세대종합정보시스템 신청 방법 보기</summary><p><b>포털 경로</b>: <span id="wPortal"></span></p><ol class="notes" id="wManual" style="padding-bottom:12px"></ol></details>
+    </div>
+
+    <div class="blk" id="s-gbr" style="border-bottom:0"><h2>2. 글로벌비즈니스조사 이수 대체 제도</h2><p class="lead">STUDY ABROAD 대체 장학금. 신청 학생은 아래 내용을 반드시 숙지하여 불이익이 없도록 유의하세요.</p>
+      <div class="term" id="gTerm"></div>
+      <h3 class="h3">신청 대상</h3><p id="gTarget" style="margin:0"></p><ul class="notes" id="gTargetNotes"></ul>
+      <div class="cols" style="margin-top:8px">
+        <div><h3 class="h3">제출 서류</h3><ul class="notes" id="gDocs"></ul></div>
+        <div><h3 class="h3">제출 방법</h3><p id="gSubmit" style="margin:0"></p><h3 class="h3">작성 방법</h3><ul class="notes" id="gHowto"></ul></div>
+      </div>
+      <h3 class="h3">주의 사항</h3><ul class="notes" id="gCautions"></ul>
+      <p class="basis" id="gContact" style="margin-top:12px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-retake">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>GBS 교과목 재수강 제도 안내</h1><p id="rIntro"></p></div>
+    <div class="term" id="rTerm" style="margin-top:20px"></div>
+    <dl class="kv"><dt>신청 가능 교과목</dt><dd id="rSubj"></dd><dt>신청서 제출</dt><dd id="rSubmit"></dd><dt>문의</dt><dd id="rContact"></dd></dl>
+    <h3 class="h3">재수강 신청 안내 사항</h3><ul class="notes" id="rRules"></ul>
+    <div class="scroll" style="margin-top:12px"><table class="st"><thead><tr><th>예시</th><th>신청 과목</th></tr></thead><tbody id="rEx"></tbody></table></div>
+    <h3 class="h3">재수강 성적 처리</h3><ul class="notes" id="rGrades"></ul><p class="basis" id="rBasis"></p>
+  </div>
+</section>
+
+<section class="view" id="v-notices">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>공지사항</h1><p>졸업요건 서류 제출 일정 등 학사지원팀 안내를 확인하세요.</p></div>
+    <div class="filters"><input type="search" id="noticeQ" placeholder="공지 검색" aria-label="공지 검색"><div class="tabs" id="noticeTabs" style="margin:0"></div></div>
+    <ul class="list" id="noticeList"></ul>
+  </div>
+</section>
+
+<style>
+details.qa{border-bottom:1px solid var(--rule)}
+details.qa summary{cursor:pointer;padding:16px 28px 16px 0;font-weight:700;list-style:none;position:relative}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";position:absolute;right:4px;top:14px;color:var(--teal);font-size:22px;font-weight:400}
+details.qa[open] summary::after{content:"−"}
+details.qa div{padding:0 0 16px}
+details.qa div p{margin:0 0 6px}
+.ask{background:var(--band);color:#fff;border-radius:16px;padding:clamp(20px,3vw,32px)}
+.ask h2{font-size:24px}
+.ask ul{padding-left:20px;margin:14px 0 20px}
+.ask li{margin:6px 0}
+.ask .basis{color:rgba(255,255,255,.8)}
+</style>
+
+<section class="view" id="v-qna">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>FAQ</h1><p>자주 묻는 질문과 답변입니다.</p><p class="faqask" id="faqContact"></p></div>
+    <div style="margin-top:20px;max-width:820px">
+      <div>
+        <div class="filters" style="margin-top:0"><input type="search" id="faqQ" placeholder="질문 검색 (예: 토익, 인턴십)" aria-label="자주 묻는 질문 검색"></div>
+        <div id="faqList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-documents">
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="ptitle"><h1>규정 자료실</h1></div>
+    <div id="docGroups"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{background:var(--soft);margin-top:24px;font-size:15px}
+footer .wrap{padding-block:32px}
+.fcols{display:flex;flex-wrap:wrap;gap:8px 64px}
+footer dl{display:grid;grid-template-columns:4.5em auto;gap:4px 16px;margin:10px 0 0;align-content:start}
+footer dt{color:var(--muted)}footer dd{margin:0}
+.blank{color:var(--accent)}
+@media(max-width:600px){.fcols{flex-direction:column;gap:0}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><b id="fTeam"></b><div class="fcols"><dl id="fContact"></dl><dl id="fContact2"></dl></div></div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+{
+const D = window.GBS;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl = v => esc(v).replace(/\n/g, '<br>');
+const COLORS = ['#2343c4','#4f6fe0','#8aa2f0','#b9c7f7','#1b2f8a','#6b7fd1','#3a8bd6','#9aa3bd'];
+
+// ---------- 공통 ----------
+if (!D.site.testMode) $('#testbar').remove();
+document.querySelectorAll('.ruleDate').forEach(e => e.textContent = D.site.ruleDate);
+$('#fTeam').textContent = D.contact.team;
+const ct = [['전화', D.contact.phone], ['이메일', D.contact.email], ['위치', D.contact.place], ['운영시간', D.contact.hours]];
+const ctRow = ([k, v]) => `<dt>${k}</dt><dd>${(Array.isArray(v) ? v.length : v) ? (Array.isArray(v) ? v.map(esc).join('<br>') : esc(v)) : '<span class="blank">담당자 입력 필요</span>'}</dd>`;
+$('#fContact').innerHTML = ct.slice(0, 2).map(ctRow).join('');
+$('#fContact2').innerHTML = ct.slice(2).map(ctRow).join('');
+
+// ---------- 합산 막대 ----------
+function drawStack(stackEl, legendEl, parts) {
+  const total = parts.reduce((a, p) => a + p.v, 0);
+  const max = Math.max(40, total);
+  stackEl.innerHTML = parts.filter(p => p.v > 0).map((p, i) =>
+    `<div class="seg" style="width:${p.v / max * 100}%;background:${COLORS[i % COLORS.length]};color:${['#8aa2f0','#b9c7f7','#9aa3bd'].includes(COLORS[i % COLORS.length]) ? '#1a1d23' : '#fff'}" title="${esc(p.label)} ${p.v}점">${p.v >= 6 ? p.v : ''}</div>`).join('') +
+    `<div class="goal" style="left:${35 / max * 100}%"><span>35점</span></div>`;
+  legendEl.innerHTML = parts.filter(p => p.v > 0).map((p, i) =>
+    `<li><span><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(p.label)}</span><b>${p.v}점</b></li>`).join('') || '<li><span>입력한 항목이 없습니다</span><b>0점</b></li>';
+  return total;
+}
+$('#hTotal').innerHTML = drawStack($('#hStack'), $('#hLegend'), [
+  { label: '토익 600점', v: 20 }, { label: '3그룹 자격증 1개', v: 12 }, { label: '취업상담 2회', v: 4 }]) + '<small>/ 35점</small>';
+
+// ---------- 홈 ----------
+$('#pillars').innerHTML = D.pillars.map(p => `<div class="pillar"><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="basis">근거: ${esc(p.basis)}</div></div><div class="big">${esc(p.big)}<small>${esc(p.unit)}</small></div></div>`).join('');
+const sortedNotices = [...D.notices].sort((a, b) => (b.pinned - a.pinned) || b.date.localeCompare(a.date) || b.id - a.id);
+const tagCls = t => t === '필독' ? 'tag must' : 'tag';
+const noticeHead = n => `<span class="${tagCls(n.tag)}">${esc(n.tag)}</span>${n.sample ? '<span class="tag ex">예시</span>' : ''}`;
+$('#hNotices').innerHTML = sortedNotices.slice(0, 3).map(n => `<li>${noticeHead(n)}<a href="#notices" style="color:var(--ink);text-decoration:none;font-weight:600">${esc(n.title)}</a><div class="date">${esc(n.date)}</div></li>`).join('') || '<li class="empty">등록된 공지사항이 없습니다.</li>';
+$('#hFaq').innerHTML = D.faq.slice(0, 3).map(f => `<li><a href="#qna" style="color:var(--ink);text-decoration:none;font-weight:600">${esc(f.q)}</a></li>`).join('');
+
+// ---------- 졸업요건 ----------
+$('#tCourse').innerHTML = D.courses.map(c => `<tr><td data-l="구분">${esc(c.area)}</td><td data-l="교과목">${esc(c.name)}</td><td class="n" data-l="학점">${c.credit}</td></tr>`).join('');
+const li = arr => arr.map(t => `<li>${esc(t)}</li>`).join('');
+$('#courseScope').textContent = D.courseScope;
+$('#langRules').innerHTML = li(D.langRules);
+const langs = Object.keys(D.langTests);
+function cell(t, i) {
+  const v = t.v[i];
+  if (v === null) return '';
+  if (t.kind === 'num') return `${v}점 이상`;
+  if (t.kind === 'lvl') return esc(v);
+  return `${esc(v[0])} (${v[1]}점 이상)`;
+}
+function langTable(lang) {
+  const tests = D.langTests[lang];
+  $('#tLang').innerHTML = `<thead><tr><th class="n">배점</th>${tests.map(t => `<th>${esc(t.test)}</th>`).join('')}</tr></thead><tbody>` +
+    D.scoreBands.map((b, i) => `<tr><td class="n"><span class="pts">${b}점</span></td>${tests.map(t => `<td>${cell(t, i) || (lang === '한국어' && i === 2 ? '-' : '')}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  document.querySelectorAll('#langTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+}
+$('#langTabs').innerHTML = langs.map(l => `<button type="button" data-l="${esc(l)}">${esc(l)}${l === '한국어' ? ' (외국인)' : ''}</button>`).join('');
+$('#langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) langTable(b.dataset.l); });
+langTable('영어');
+$('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.item)}</td><td class="n" data-l="배점"><span class="pts">${s.score}점</span></td><td data-l="인정 조건">${esc(s.cond)}</td><td data-l="제출서류">${esc(s.doc)}</td></tr>`).join('');
+$('#saList').innerHTML = D.studyAbroad.map(s => `<div class="item"><b>${esc(s.name)}</b>${esc(s.text)}</div>`).join('');
+$('#saRules').innerHTML = li(D.saRules);
+const P = D.programs;
+const termBox = (p, label) => `<div class="th"><b>${p.boxTitle ? esc(p.boxTitle) : esc(p.term) + (p.round ? ' (' + esc(p.round) + ')' : '') + ' 신청기간'}</b><span>${esc(label)}</span></div><dl>${p.periods.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.periodNotes && p.periodNotes.length ? `<ul>${li(p.periodNotes)}</ul>` : ''}<div class="src">다음 일정은 학사지원팀 안내를 확인하세요.</div>`;
+const GS = P.gradSubmit;
+$('#gsTerm').innerHTML = termBox(GS, '아래 일정은 ' + GS.term + ' 대상입니다');
+$('#gsTarget').innerHTML = `${esc(GS.target)}<br><span class="basis">${esc(GS.targetNote)}</span>`;
+$('#gsMethod').textContent = GS.method;
+$('#gsFile').textContent = GS.fileNote;
+$('#gsDocs').innerHTML = GS.docs.map(r => `<tr><td data-l="항목"><b>${esc(r[0])}</b></td><td data-l="제출 서류">${esc(r[1])}</td></tr>`).join('');
+$('#gsLang').textContent = GS.langNote;
+$('#gsCautions').innerHTML = li(GS.cautions);
+$('#gsWarn').textContent = GS.warning;
+$('#gsContact').textContent = '문의: 글로벌경영대학 학사지원팀 ' + GS.contact;
+$('#homeDeadline').textContent = `${GS.term} 제출기한: ${GS.periods[0][1]}`;
+{
+  const day = d => { const [y, m, dd] = d.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, dd); };
+  const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = GS.dueStart ? day(GS.dueStart) : null, endDay = GS.dueEnd ? day(GS.dueEnd) : null;
+  const endAt = GS.dueEnd ? new Date(GS.dueEnd) : null;
+  const diff = (a, b) => Math.round((a - b) / 86400000);
+  let big = '', head = '';
+  if (start && today < start) { big = 'D-' + diff(start, today); head = '제출 시작까지'; }
+  else if (endAt && now <= endAt) { const n = diff(endDay, today); big = n === 0 ? 'D-DAY' : 'D-' + n; head = n === 0 ? '오늘 마감' : '제출 마감까지'; }
+  else if (endAt) { big = '마감'; head = '제출기한이 지났습니다'; }
+  $('#dday').innerHTML = big ? `<b>${esc(big)}</b><span>${esc(GS.term)} ${esc(head)}</span><strong>${esc(GS.periods[0][1])}</strong>` : `<span>${esc(GS.term)} 제출기한</span><strong>${esc(GS.periods[0][1])}</strong>`;
+}
+const W = P.waiver;
+$('#wTerm').innerHTML = termBox(W, '아래 일정은 ' + W.term + ' 신청 기준입니다');
+$('#wTarget').textContent = W.target; $('#wMethod').textContent = W.method; $('#wDocs').textContent = W.docs;
+$('#wDocNotes').innerHTML = li(W.docNotes);
+$('#wSteps').innerHTML = W.steps.map((x, i) => `<div class="stp"><i>${i + 1}</i><b>${esc(x.name)}</b><div class="w">${esc(x.when)}</div><div class="who">${esc(x.who)}</div></div>`).join('');
+$('#wSubj').innerHTML = W.subjects.map(r => `<tr><td data-l="구분">${esc(r[0])}</td><td data-l="대체 가능 과목">${esc(r[1])}</td><td data-l="비고">${esc(r[2])}</td></tr>`).join('');
+$('#wSubjNote').textContent = W.subjectNote || '';
+$('#wChanges').innerHTML = li(W.changes);
+$('#wScores').innerHTML = W.scores.map(r => `<tr><td data-l="언어">${esc(r.lang)}</td><td data-l="대체 대상">${esc(r.course)}</td><td data-l="기준 점수">${esc(r.score)}</td></tr>`).join('');
+const cohorts = Object.keys(W.byCohort);
+const cRows = rows => rows.map(r => `<tr><td data-l="수강신청 학기">${esc(r[0])}</td><td data-l="이수기준">${esc(r[1])}</td><td class="n" data-l="대체과목">${r[2]}과목</td><td class="n" data-l="대체학점">${r[3]}학점</td></tr>`).join('');
+function cohort(k) { $('#wBiz').innerHTML = cRows(W.byCohort[k].biz); $('#wConv').innerHTML = cRows(W.byCohort[k].conv); document.querySelectorAll('#wCohort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); }
+$('#wCohort').innerHTML = cohorts.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)} 적용</button>`).join('');
+$('#wCohort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cohort(b.dataset.k); });
+cohort(cohorts[0]);
+$('#wCautions').innerHTML = li(W.cautions);
+$('#wPortal').textContent = W.portal; $('#wManual').innerHTML = li(W.manual);
+const G = P.gbsResearch;
+$('#gTerm').innerHTML = termBox(G, '아래 일정은 ' + G.term + ' 신청 기준입니다');
+$('#gTarget').textContent = G.target; $('#gTargetNotes').innerHTML = li(G.targetNotes);
+$('#gDocs').innerHTML = li(G.docs); $('#gSubmit').textContent = G.submit; $('#gHowto').innerHTML = li(G.howto);
+$('#gCautions').innerHTML = li(G.cautions); $('#gContact').textContent = '기타 문의: ' + G.contact;
+const R = P.retake;
+$('#rIntro').textContent = R.intro;
+$('#rTerm').innerHTML = termBox(R, '아래 일정은 ' + R.term + ' 신청 기준입니다');
+$('#rSubj').textContent = R.subjects; $('#rSubmit').textContent = R.submit; $('#rContact').textContent = '글로벌경영대학 학사지원팀 ' + R.contact;
+$('#rRules').innerHTML = li(R.rules);
+$('#rEx').innerHTML = R.examples.map(r => `<tr><td data-l="예시"><span class="${r[0] === '불가' ? 'tag must' : 'tag'}">${esc(r[0])}</span></td><td data-l="신청 과목">${esc(r[1])}</td></tr>`).join('');
+$('#rGrades').innerHTML = li(R.grades); $('#rBasis').textContent = '근거: ' + R.gradesBasis;
+$('#tEx').innerHTML = D.exceptions.map(x => `<tr><td data-l="대상"><b>${esc(x.who)}</b></td><td data-l="내용">${esc(x.text)}</td><td data-l="근거" class="basis">${esc(x.basis)}</td></tr>`).join('');
+
+// ---------- 계산기 ----------
+const state = { my: '영어', rows: [], sub: {} };
+const SUBS = [
+  { k: 'c1', label: '자격증 1그룹', note: '개당 35점', per: 35 },
+  { k: 'c2', label: '자격증 2그룹', note: '개당 18점', per: 18 },
+  { k: 'c3', label: '자격증 3그룹', note: '개당 12점', per: 12 },
+  { k: 'i16', label: '재학 중 인턴십 16주', note: '건당 20점', per: 20 },
+  { k: 'i8', label: '재학 중 인턴십 8주', note: '건당 12점', per: 12 },
+  { k: 'i4', label: '재학 중 인턴십 4주', note: '건당 9점', per: 9 },
+  { k: 'fair', label: '취업박람회 참가·취업상담', note: '회당 2점, 최대 8점(4회)', per: 2, cap: 8 },
+  { k: 'start', label: '창업', note: '18점 (사업자 등록 및 영업활동)', per: 18, bool: true },
+  { k: 'job', label: '취업', note: '35점 (4대 보험 가입 직장, 최대 1회)', per: 35, bool: true },
+  { k: 'grad', label: '대학원 진학', note: '35점 (등록금 납입증명서)', per: 35, bool: true }
+];
+function levelsOf(t) { return [...(t.top || []), ...(t.kind === 'lvlnum' ? [...new Set(t.v.map(x => x[0]))] : t.v.filter(x => x !== null))]; }
+const LOW = '그 외 (표보다 낮음)';
+function scoreOf(r) {
+  const t = D.langTests[r.lang].find(x => x.test === r.test);
+  if (!t) return { v: 0 };
+  if (t.kind === 'num') { const s = +r.score; if (!r.score) return { v: 0 }; const i = t.v.findIndex(x => s >= x); return { v: i < 0 ? 0 : D.scoreBands[i], low: i < 0 }; }
+  if (t.top && t.top.includes(r.level)) return { v: D.scoreBands[0] };
+  if (t.kind === 'lvl') { if (r.level === LOW) return { v: 0, low: true }; const i = t.v.indexOf(r.level); return { v: i < 0 ? 0 : D.scoreBands[i] }; }
+  if (r.level === LOW) return { v: 0, low: true };
+  const s = +r.score; if (!r.score) return { v: 0 };
+  const i = t.v.findIndex(x => x[0] === r.level && s >= x[1]); return { v: i < 0 ? 0 : D.scoreBands[i], low: i < 0 };
+}
+function rowHtml(r, idx) {
+  const tests = D.langTests[r.lang];
+  const t = tests.find(x => x.test === r.test) || tests[0];
+  const lv = levelsOf(t);
+  const needLevel = t.kind !== 'num', needScore = t.kind !== 'lvl';
+  const lvSel = `<select data-f="level" data-i="${idx}" aria-label="등급">${[...lv, LOW].map(x => `<option ${x === r.level ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`;
+  const scIn = `<input type="number" inputmode="numeric" min="0" data-f="score" data-i="${idx}" value="${esc(r.score)}" placeholder="점수" aria-label="점수">`;
+  return `<div class="lrow">
+    <div><label>언어</label><select data-f="lang" data-i="${idx}">${langs.map(l => `<option ${l === r.lang ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+    <div><label>시험</label><select data-f="test" data-i="${idx}">${tests.map(x => `<option ${x.test === t.test ? 'selected' : ''}>${esc(x.test)}</option>`).join('')}</select></div>
+    <div><label>${needLevel && needScore ? '등급 · 점수' : needLevel ? '등급' : '점수'}</label>${needLevel && needScore ? `<div class="two">${lvSel}${scIn}</div>` : needLevel ? lvSel : scIn}</div>
+    <button type="button" class="icon" data-del="${idx}" aria-label="삭제"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="pt" data-pt="${idx}">${ptText(r)}</div></div>`;
+}
+function ptText(r) {
+  const sc = scoreOf(r);
+  const msg = sc.low ? '배점표 최저 기준에 못 미칩니다.' : '';
+  return `배점 <b style="color:var(--teal)">${sc.v}점</b>${msg ? ' · ' + esc(msg) : ''}`;
+}
+function newRow(lang) { const t = D.langTests[lang][0]; return { lang, test: t.test, level: levelsOf(t)[0] || '', score: '' }; }
+$('#myLang').innerHTML = langs.map(l => `<option>${esc(l)}</option>`).join('');
+$('#subRows').innerHTML = SUBS.map(s => `<div class="srow"><div class="lab">${esc(s.label)}<small>${esc(s.note)}</small></div>${s.bool
+  ? `<input type="checkbox" class="chk" id="s-${s.k}" data-s="${s.k}" aria-label="${esc(s.label)}">`
+  : `<div class="step"><button type="button" class="icon" data-dec="${s.k}" aria-label="${esc(s.label)} 줄이기">−</button><output id="s-${s.k}">0</output><button type="button" class="icon" data-inc="${s.k}" aria-label="${esc(s.label)} 늘리기">+</button></div>`}</div>`).join('');
+function calc() {
+  $('#myLang').value = state.my;
+  $('#langRows').innerHTML = state.rows.map(rowHtml).join('') || '<p class="empty" style="padding:8px 0">어학성적을 추가하세요.</p>';
+  result();
+}
+function result() {
+  state.rows.forEach((r, i) => { const el = document.querySelector(`[data-pt="${i}"]`); if (el) el.innerHTML = ptText(r); });
+  const best = {};
+  state.rows.forEach(r => { const v = scoreOf(r).v; if (!best[r.lang] || v > best[r.lang].v) best[r.lang] = { v, r }; });
+  const parts = Object.entries(best).map(([l, b]) => { const k = D.langTests[l].find(x => x.test === b.r.test).kind; return { label: [b.r.test, k !== 'num' ? b.r.level : '', k !== 'lvl' && b.r.score ? b.r.score + '점' : ''].filter(Boolean).join(' '), v: b.v }; });
+
+  SUBS.forEach(s => {
+    const n = state.sub[s.k] || 0;
+    const el = $('#s-' + s.k); if (s.bool) el.checked = !!n; else el.textContent = n;
+    let v = s.bool ? (n ? s.per : 0) : n * s.per;
+    if (s.cap && v > s.cap) v = s.cap;
+    if (v) parts.push({ label: s.bool ? s.label : `${s.label} ${n}${s.k.startsWith('c') ? '개' : s.k === 'fair' ? '회' : '건'}`, v });
+  });
+  const total = drawStack($('#cStack'), $('#cLegend'), parts);
+  const pass = total >= 35;
+  $('#cTotal').innerHTML = `${total}<small>/ 35점</small>`;
+  $('#cTotal').classList.toggle('ok', pass);
+  $('#mTotal').textContent = `${total} / 35점`;
+  $('#cVerdict').textContent = pass ? '합산 기준 35점을 채웠습니다.' : `35점까지 ${35 - total}점 더 필요합니다.`;
+  const m = [];
+  if (state.my === '한국어' || best['한국어']) m.push('한국어(TOPIK)는 외국인 학생에게만 적용되며, 외국인 학생의 모국어 자격증은 인정하지 않습니다.');
+  const intern = (state.sub.i16 || 0) + (state.sub.i8 || 0) + (state.sub.i4 || 0);
+  if (intern > 3) m.push('인턴십은 최대 3회까지만 인정합니다. 인정받을 3건만 남기세요.');
+  m.push('입학일 이후 취득분만 인정하며, 각 원본을 식별 번호가 보이게 PDF로 스캔해 포털에 등록합니다. MOS·ITQ는 과목이 여러 개여도 1개만 인정합니다.');
+  $('#cMsgs').innerHTML = m.map(x => `<li>${esc(x)}</li>`).join('');
+}
+function example() {
+  state.my = '영어';
+  state.rows = [{ lang: '영어', test: '토익', level: '', score: '600' }];
+  state.sub = { c3: 1, fair: 2 };
+  calc();
+}
+$('#myLang').addEventListener('change', e => { state.my = e.target.value; calc(); });
+$('#addLang').addEventListener('click', () => { state.rows.push(newRow(state.my)); calc(); });
+$('#langRows').addEventListener('change', e => {
+  const el = e.target, i = +el.dataset.i, r = state.rows[i]; if (!r) return;
+  const f = el.dataset.f;
+  if (f === 'lang') { state.rows[i] = newRow(el.value); }
+  else if (f === 'test') { const t = D.langTests[r.lang].find(x => x.test === el.value); r.test = el.value; r.level = levelsOf(t)[0] || ''; r.score = ''; }
+  else { r[f] = el.value; result(); return; }
+  calc();
+});
+$('#langRows').addEventListener('input', e => { if (e.target.dataset.f === 'score') { state.rows[+e.target.dataset.i].score = e.target.value; result(); } });
+$('#langRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { state.rows.splice(+b.dataset.del, 1); calc(); } });
+$('#subRows').addEventListener('click', e => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) state.sub[inc.dataset.inc] = Math.min(20, (state.sub[inc.dataset.inc] || 0) + 1);
+  if (dec) state.sub[dec.dataset.dec] = Math.max(0, (state.sub[dec.dataset.dec] || 0) - 1);
+  if (inc || dec) calc();
+});
+$('#subRows').addEventListener('change', e => { if (e.target.dataset.s) { state.sub[e.target.dataset.s] = e.target.checked ? 1 : 0; calc(); } });
+$('#reset').addEventListener('click', () => { state.rows = [newRow(state.my)]; state.sub = {}; calc(); });
+$('#example').addEventListener('click', example);
+example();
+
+// ---------- 자격증 ----------
+let certG = 'all';
+$('#certTabs').innerHTML = [['all', '전체'], ['1', '1그룹 35점'], ['2', '2그룹 18점'], ['3', '3그룹 12점']].map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
+const SC = { 1: 35, 2: 18, 3: 12 };
+function certs() {
+  const q = $('#certQ').value.trim().toLowerCase().replace(/\s+/g, '');
+  const hl = s => { if (!q) return esc(s); const flat = s.toLowerCase().replace(/\s+/g, ''); return flat.includes(q) ? `<mark>${esc(s)}</mark>` : esc(s); };
+  let shown = 0;
+  const html = ['1', '2', '3'].filter(g => certG === 'all' || certG === g).map(g => {
+    const list = D.certs[g].filter(c => !q || c.toLowerCase().replace(/\s+/g, '').includes(q));
+    shown += list.length;
+    return list.length ? `<div class="cgroup"><h2>${g}그룹 <span class="pts">${SC[g]}점</span><span class="basis">${list.length}개</span></h2><div class="chips">${list.map(c => `<span class="chip">${hl(c)}</span>`).join('')}</div></div>` : '';
+  }).join('');
+  $('#certList').innerHTML = html || `<p class="empty">'${esc($('#certQ').value)}'에 해당하는 자격증이 목록에 없습니다. 목록에 없는 자격증은 졸업요건 심사위원회에서 그룹과 배점을 결정합니다.</p>`;
+}
+$('#certQ').addEventListener('input', certs);
+$('#certTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; certG = b.dataset.g; document.querySelectorAll('#certTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); certs(); });
+certs();
+
+// ---------- 학과별 이수학점 ----------
+const H = ['교육과정 적용년도', '주전공 전공기초', '주전공 전공필수', '주전공 전공선택', '주전공 심화(추가이수)', '복수전공 필수', '복수전공 선택'];
+function dept(i) {
+  const d = D.departments[i];
+  $('#deptName').textContent = d.name;
+  const dl = $('#deptLink'); if (d.homepage) { dl.href = d.homepage; dl.hidden = false; dl.setAttribute('aria-label', d.name + ' 홈페이지 바로가기 (새 탭에서 열림)'); } else { dl.hidden = true; dl.removeAttribute('href'); }
+  $('#deptHead').innerHTML = `<tr><th rowspan="2" style="vertical-align:bottom">교육과정 적용년도</th><th colspan="5" class="grp">주전공</th>${d.noDouble ? '' : '<th colspan="3" class="grp">복수전공</th>'}</tr><tr><th class="n">전공기초</th><th class="n">전공필수</th><th class="n">전공선택</th><th class="n">심화(추가이수)</th><th class="n">합계</th>${d.noDouble ? '' : '<th class="n">필수</th><th class="n">선택</th><th class="n">합계</th>'}</tr>`;
+  const num = v => typeof v === 'number' ? v : 0;
+  const cellN = (v, l) => `<td class="n" data-l="${l}">${typeof v === 'string' ? esc(v) : v === null ? '<span class="basis">원문 공란</span>' : v}</td>`;
+  const sumN = (v, l) => `<td class="n" data-l="${l}"><b>${v}</b></td>`;
+  $('#tDept').innerHTML = d.rows.map(r => `<tr><td data-l="${H[0]}"><b>${esc(r[0])}</b></td>${cellN(r[1], H[1])}${cellN(r[2], H[2])}${cellN(r[3], H[3])}${cellN(r[4], H[4])}${sumN(num(r[1]) + num(r[2]) + num(r[3]), '주전공 합계')}${d.noDouble ? '' : cellN(r[5], H[5]) + cellN(r[6], H[6]) + sumN(num(r[5]) + num(r[6]), '복수전공 합계')}</tr>`).join('');
+  $('#deptNotes').innerHTML = (d.liberal ? `<li><b>교양 이수학점</b>: ${esc(d.liberal)}</li>` : '') + li(d.notes);
+  document.querySelectorAll('#deptTabs button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+}
+$('#deptTabs').innerHTML = D.departments.map((d, i) => `<button type="button" data-i="${i}">${esc(d.name)}</button>`).join('');
+$('#deptTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) dept(+b.dataset.i); });
+dept(0);
+
+// ---------- 공지사항 ----------
+let nTag = '전체';
+const tags = ['전체', ...new Set(D.notices.map(n => n.tag))];
+$('#noticeTabs').innerHTML = tags.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === '전체'}">${esc(t)}</button>`).join('');
+function notices() {
+  const q = $('#noticeQ').value.trim();
+  const list = sortedNotices.filter(n => (nTag === '전체' || n.tag === nTag) && (!q || (n.title + n.body).includes(q)));
+  $('#noticeList').innerHTML = list.map(n => `<li><details class="qa" style="border:0"><summary>${noticeHead(n)}${esc(n.title)}<div class="date" style="font-weight:400">${esc(n.date)}${n.pinned ? ' · 고정' : ''}</div></summary><div><p>${nl(n.body)}</p></div></details></li>`).join('') || '<li class="empty">해당하는 공지가 없습니다.</li>';
+}
+$('#noticeQ').addEventListener('input', notices);
+$('#noticeTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nTag = b.dataset.t; document.querySelectorAll('#noticeTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); notices(); });
+notices();
+
+// ---------- FAQ ----------
+function faq() {
+  const q = $('#faqQ').value.trim();
+  const list = D.faq.filter(f => !q || (f.q + f.a).includes(q));
+  $('#faqList').innerHTML = list.map(f => `<details class="qa"><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p><span class="basis">근거: ${esc(f.basis)}</span></div></details>`).join('') || '<p class="empty">찾는 질문이 없습니다. 학사지원팀에 문의하세요.</p>';
+}
+$('#faqQ').addEventListener('input', faq);
+faq();
+
+// ---------- 자료실 ----------
+$('#docGroups').innerHTML = D.documents.map(g => `<section class="docg"><h2>${esc(g.group)}</h2><ul>${g.items.map(d => d.file ? `<li><a href="files/${encodeURIComponent(d.file)}" target="_blank" rel="noopener"><span>${esc(d.name)}</span><em>PDF 보기<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em><span class="sr">(새 탭에서 열림)</span></a></li>` : `<li><div><span>${esc(d.name)}</span><em class="wait">원문 준비 중</em></div></li>`).join('')}</ul></section>`).join('');
+
+// ---------- 화면 전환 ----------
+const VIEWS = ['home', 'requirements', 'calculator', 'certificates', 'departments', 'substitution', 'retake', 'notices', 'qna', 'documents'];
+const GROUP = { home: 'home', requirements: 'req', calculator: 'req', certificates: 'req', departments: 'req', substitution: 'substitution', retake: 'retake', notices: 'notices', qna: 'qna', documents: 'documents' };
+const SUB = { 'r-course': 'home', 'r-lang': 'requirements', 'r-sub': 'requirements', 'r-sa': 'home', 'r-doc': 'requirements', 'r-ex': 'home', 'common': 'home', 's-waiver': 'substitution', 's-gbr': 'substitution' };
+function route() {
+  const h = location.hash.slice(1);
+  const v = VIEWS.includes(h) ? h : SUB[h] || 'home';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('#nav a.top').forEach(a => { if (a.dataset.g === GROUP[v]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#subnav').classList.toggle('on', GROUP[v] === 'req');
+  document.querySelectorAll('#subnav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.dd')) document.activeElement.blur();
+  const cur = $('#nav a.top[aria-current]'); if (cur && window.innerWidth < 1100) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (SUB[h]) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+const menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => { const open = !$('#nav').classList.contains('open'); $('#nav').classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); });
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+route();
+}
+(function(){const h=document.querySelector('header');if(!h)return;const f=()=>{const n=document.getElementById('nav');if(n&&n.classList.contains('open'))return;document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px');};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);else addEventListener('resize',f);})();
+(function(){const c=(window.GBS||{}).contact||{};const el=document.getElementById('faqContact');if(el)el.textContent='추가 문의사항은 '+(c.team||'글로벌경영대학 학사지원팀')+(c.phone?'('+c.phone+')':'')+'에 문의하세요.';})();
+</script>
+</body>
+</html>
