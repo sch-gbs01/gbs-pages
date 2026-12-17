@@ -44,13 +44,13 @@ nav a.top[aria-current=page]{color:var(--teal);font-weight:700;box-shadow:inset 
 .subnav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 14px;white-space:nowrap}
 .subnav a[aria-current=page]{color:var(--teal);font-weight:700}
 @media(min-width:1100px){nav{overflow:visible}.mi:hover .dd,.mi:focus-within .dd{display:block;position:absolute;top:100%;left:0;min-width:200px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:6px;z-index:20}.dd a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}.dd a:hover{background:var(--soft);color:var(--teal)}}
-@media(max-width:860px){nav.open{max-height:calc(100dvh - var(--hdh,120px));overflow-y:auto}}
 .mbtn{display:none}
-@media(max-width:860px){.hd{justify-content:space-between;gap:12px}.brand{font-size:15px;gap:8px}.brand i{width:32px;height:32px;font-size:12px}.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);font-size:15px;font-weight:700;cursor:pointer;flex:none}.bars{width:18px;height:12px;background:linear-gradient(var(--ink) 0 0) top/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) center/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) bottom/100% 2px no-repeat}nav{display:none;flex-direction:column;overflow:visible;padding-bottom:8px}nav.open{display:flex}nav>.mi{width:100%}nav a.top{padding:14px 2px;border-bottom:1px solid var(--rule);white-space:normal}nav a.top[aria-current=page]{background:var(--soft);padding-inline:12px;border-radius:8px}.mi .dd{display:block;padding:4px 0 8px 16px;border-bottom:1px solid var(--rule)}.dd a{display:block;padding:10px 2px;text-decoration:none;color:var(--ink);font-size:15px}}
+@media(max-width:860px){.hd{gap:12px}.brand{font-size:15px}nav a.top{padding:12px 12px}}
+nav.more,.subnav .wrap.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
 </style>
 <div class="test" id="testbar">테스트용 시안입니다.</div>
 <header>
-  <div class="wrap hd"><a class="brand" href="#home">순천향대학교 글로벌경영대학(GBS)</a><button type="button" class="mbtn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>메뉴</button></div>
+  <div class="wrap hd"><a class="brand" href="#home">순천향대학교 글로벌경영대학(GBS)</a></div>
   <div class="wrap"><nav id="nav" aria-label="주 메뉴">
     <div class="mi"><a class="top" href="#home" data-g="home">홈</a></div>
     <div class="mi"><a class="top" href="#requirements" data-g="req">GBS 졸업요건 안내</a>
@@ -811,12 +811,15 @@ function route() {
   if (SUB[h]) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-const menuBtn = $('#menuBtn');
-menuBtn.addEventListener('click', () => { const open = !$('#nav').classList.contains('open'); $('#nav').classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); });
-$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+const navEl = $('#nav');
+const navMore = () => navEl.classList.toggle('more', navEl.scrollWidth - navEl.clientWidth - navEl.scrollLeft > 4);
+const subEl = document.querySelector('#subnav .wrap');
+const subMore = () => { if (subEl) subEl.classList.toggle('more', subEl.scrollWidth - subEl.clientWidth - subEl.scrollLeft > 4); };
+navEl.addEventListener('scroll', navMore, { passive: true }); if (subEl) subEl.addEventListener('scroll', subMore, { passive: true });
+addEventListener('resize', () => { navMore(); subMore(); }); addEventListener('hashchange', () => setTimeout(() => { navMore(); subMore(); }, 0)); navMore(); subMore();
 route();
 }
-(function(){const h=document.querySelector('header');if(!h)return;const f=()=>{const n=document.getElementById('nav');if(n&&n.classList.contains('open'))return;document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px');};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);else addEventListener('resize',f);})();
+(function(){const h=document.querySelector('header');if(!h)return;const f=()=>{document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px');};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);else addEventListener('resize',f);})();
 (function(){const c=(window.GBS||{}).contact||{};const el=document.getElementById('faqContact');if(el)el.textContent='추가 문의사항은 '+(c.team||'글로벌경영대학 학사지원팀')+(c.phone?'('+c.phone+')':'')+'에 문의하세요.';})();
 </script>
 </body>
