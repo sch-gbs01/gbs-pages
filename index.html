@@ -376,6 +376,7 @@ mark{background:var(--teal-22);color:inherit;border-radius:3px}
 .term dt{font-weight:700}
 .term dd{margin:0;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .term ul{margin:0;padding:0 18px 16px 36px;font-size:15px}
+.term li.pn-strong{font-weight:700;color:var(--accent)}
 .term .src{padding:0 18px 14px;font-size:13px;color:var(--muted)}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
 .stp{border:1px solid var(--rule);border-radius:10px;padding:12px;position:relative;background:var(--bg)}
@@ -592,7 +593,7 @@ const expire = (p, endKey, isGrad) => {
   p.periods = [[label, '추후 안내 예정입니다.']]; p.periodNotes = [];
 };
 expire(P.gradSubmit, 'dueEnd', true); expire(P.waiver, 'endsAt'); expire(P.gbsResearch, 'endsAt'); expire(P.retake, 'endsAt');
-const termBox = (p, label) => `<div class="th"><b>${p.boxTitle ? esc(p.boxTitle) : esc(p.term) + (p.round ? ' (' + esc(p.round) + ')' : '') + ' 신청 기간'}</b><span>${esc(label)}</span></div><dl>${p.periods.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.periodNotes && p.periodNotes.length ? `<ul>${li(p.periodNotes)}</ul>` : ''}<div class="src">다음 일정은 학사지원팀 안내를 확인하세요.</div>`;
+const termBox = (p, label) => `<div class="th"><b>${p.boxTitle ? esc(p.boxTitle) : esc(p.term) + (p.round ? ' (' + esc(p.round) + ')' : '') + ' 신청 기간'}</b><span>${esc(label)}</span></div><dl>${p.periods.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.periodNotes && p.periodNotes.length ? `<ul>${p.periodNotes.map(n => typeof n === 'string' ? `<li>${esc(n)}</li>` : `<li class="pn-strong">${esc(n.text)}</li>`).join('')}</ul>` : ''}<div class="src">다음 일정은 학사지원팀 안내를 확인하세요.</div>`;
 const GS = P.gradSubmit;
 $('#gsTerm').innerHTML = termBox(GS, '아래 일정은 ' + GS.term + ' 대상입니다');
 $('#gsTarget').innerHTML = `${esc(GS.target)}<br><span class="basis">${esc(GS.targetNote)}</span>`;
