@@ -183,7 +183,7 @@ nav.more,.subnav .wrap.more{-webkit-mask-image:linear-gradient(to right,#000 80%
     </div>
 
     <div class="blk" id="r-ex"><h3 class="bt">예외 적용</h3><p class="lead">예외 적용은 졸업요건 심사위원회에서 심의합니다. 해당하는 학생은 학사지원팀에 문의하세요.</p>
-      <div class="scroll"><table class="st"><thead><tr><th>대상</th><th>내용</th><th>근거</th></tr></thead><tbody id="tEx"></tbody></table></div>
+      <div class="scroll"><table class="st"><thead><tr><th>대상</th><th>내용</th></tr></thead><tbody id="tEx"></tbody></table></div>
     </div>
   </div>
   <div class="wrap sec" style="padding-top:8px">
@@ -439,7 +439,7 @@ details.man summary{cursor:pointer;padding:14px 0;font-weight:700}
     <dl class="kv"><dt>신청 가능 교과목</dt><dd id="rSubj"></dd><dt>신청서 제출</dt><dd id="rSubmit"></dd><dt>문의</dt><dd id="rContact"></dd></dl>
     <h3 class="h3">재수강 신청 안내 사항</h3><ul class="notes" id="rRules"></ul>
     <div class="scroll" style="margin-top:12px"><table class="st"><thead><tr><th>예시</th><th>신청 과목</th></tr></thead><tbody id="rEx"></tbody></table></div>
-    <h3 class="h3">재수강 성적 처리</h3><ul class="notes" id="rGrades"></ul><p class="basis" id="rBasis"></p>
+    <h3 class="h3">재수강 성적 처리</h3><ul class="notes" id="rGrades"></ul>
   </div>
 </section>
 
@@ -535,7 +535,7 @@ $('#hTotal').innerHTML = drawStack($('#hStack'), $('#hLegend'), [
   { label: '토익 600점', v: 20 }, { label: '3그룹 자격증 1개', v: 12 }, { label: '취업상담 2회', v: 4 }]) + '<small>/ 35점</small>';
 
 // ---------- 홈 ----------
-$('#pillars').innerHTML = D.pillars.map(p => `<div class="pillar"><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="basis">근거: ${esc(p.basis)}</div></div><div class="big">${esc(p.big)}<small>${esc(p.unit)}</small></div></div>`).join('');
+$('#pillars').innerHTML = D.pillars.map(p => `<div class="pillar"><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div><div class="big">${esc(p.big)}<small>${esc(p.unit)}</small></div></div>`).join('');
 const sortedNotices = [...D.notices].sort((a, b) => (b.pinned - a.pinned) || b.date.localeCompare(a.date) || b.id - a.id);
 const tagCls = t => t === '필독' ? 'tag must' : 'tag';
 const noticeHead = n => `<span class="${tagCls(n.tag)}">${esc(n.tag)}</span>${n.sample ? '<span class="tag ex">예시</span>' : ''}`;
@@ -620,8 +620,8 @@ $('#rTerm').innerHTML = termBox(R, '아래 일정은 ' + R.term + ' 신청 기�
 $('#rSubj').textContent = R.subjects; $('#rSubmit').textContent = R.submit; $('#rContact').textContent = '글로벌경영대학 학사지원팀 ' + R.contact;
 $('#rRules').innerHTML = li(R.rules);
 $('#rEx').innerHTML = R.examples.map(r => `<tr><td data-l="예시"><span class="${r[0] === '불가' ? 'tag must' : 'tag'}">${esc(r[0])}</span></td><td data-l="신청 과목">${esc(r[1])}</td></tr>`).join('');
-$('#rGrades').innerHTML = li(R.grades); $('#rBasis').textContent = '근거: ' + R.gradesBasis;
-$('#tEx').innerHTML = D.exceptions.map(x => `<tr><td data-l="대상"><b>${esc(x.who)}</b></td><td data-l="내용">${esc(x.text)}</td><td data-l="근거" class="basis">${esc(x.basis)}</td></tr>`).join('');
+$('#rGrades').innerHTML = li(R.grades);
+$('#tEx').innerHTML = D.exceptions.map(x => `<tr><td data-l="대상"><b>${esc(x.who)}</b></td><td data-l="내용">${esc(x.text)}</td></tr>`).join('');
 
 // ---------- 계산기 ----------
 const state = { my: '영어', rows: [], sub: {} };
@@ -787,7 +787,7 @@ notices();
 function faq() {
   const q = $('#faqQ').value.trim();
   const list = D.faq.filter(f => !q || (f.q + f.a).includes(q));
-  $('#faqList').innerHTML = list.map(f => `<details class="qa"><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p><span class="basis">근거: ${esc(f.basis)}</span></div></details>`).join('') || '<p class="empty">찾는 질문이 없습니다. 학사지원팀에 문의하세요.</p>';
+  $('#faqList').innerHTML = list.map(f => `<details class="qa"><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join('') || '<p class="empty">찾는 질문이 없습니다. 학사지원팀에 문의하세요.</p>';
 }
 $('#faqQ').addEventListener('input', faq);
 faq();
