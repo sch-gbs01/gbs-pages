@@ -42,6 +42,7 @@ nav a.top[aria-current=page]{color:var(--teal);font-weight:700;box-shadow:inset 
 .subnav.on{display:block}
 .subnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .subnav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 14px;white-space:nowrap}
+.subnav a[hidden]{display:none}
 .subnav a[aria-current=page]{color:var(--teal);font-weight:700}
 @media(min-width:1100px){nav{overflow:visible}.mi:hover .dd,.mi:focus-within .dd{display:block;position:absolute;top:100%;left:0;min-width:200px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:6px;z-index:20}.dd a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}.dd a:hover{background:var(--soft);color:var(--teal)}}
 .mbtn{display:none}
@@ -55,13 +56,14 @@ nav.more,.subnav .wrap.more{-webkit-mask-image:linear-gradient(to right,#000 80%
     <div class="mi"><a class="top" href="#home" data-g="home">홈</a></div>
     <div class="mi"><a class="top" href="#requirements" data-g="req">GBS 졸업요건 안내</a>
       <div class="dd"><a href="#requirements">졸업요건 안내</a><a href="#calculator">외국어 졸업점수 계산기</a><a href="#certificates">자격증 찾기</a><a href="#departments">학과별 이수학점</a></div></div>
-    <div class="mi"><a class="top" href="#substitution" data-g="substitution">공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도 안내</a></div>
+    <div class="mi"><a class="top" href="#substitution" data-g="substitution">공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도 안내</a>
+      <div class="dd"><a href="#substitution">공인어학성적 우수자 수강 대체</a><a href="#gbr">글로벌비즈니스조사 이수 대체</a></div></div>
     <div class="mi"><a class="top" href="#retake" data-g="retake">GBS 교과목 재수강 제도 안내</a></div>
     <div class="mi"><a class="top" href="#notices" data-g="notices">공지사항</a></div>
     <div class="mi"><a class="top" href="#qna" data-g="qna">FAQ</a></div>
     <div class="mi"><a class="top" href="#documents" data-g="documents">규정 자료실</a></div>
   </nav></div>
-  <div class="subnav" id="subnav"><div class="wrap"><a href="#requirements">졸업요건 안내</a><a href="#calculator">외국어 졸업점수 계산기</a><a href="#certificates">자격증 찾기</a><a href="#departments">학과별 이수학점</a></div></div>
+  <div class="subnav" id="subnav"><div class="wrap"><a href="#requirements" data-sg="req">졸업요건 안내</a><a href="#calculator" data-sg="req">외국어 졸업점수 계산기</a><a href="#certificates" data-sg="req">자격증 찾기</a><a href="#departments" data-sg="req">학과별 이수학점</a><a href="#substitution" data-sg="substitution">공인어학성적 우수자 수강 대체</a><a href="#gbr" data-sg="substitution">글로벌비즈니스조사 이수 대체</a></div></div>
 </header>
 
 <main id="main">
@@ -234,6 +236,7 @@ th.grp{text-align:center;border-bottom:1px solid var(--rule);border-left:2px sol
 .item{border-top:2px solid var(--teal);padding:12px 0 18px}
 .item b{display:block;margin-bottom:4px}
 .ptitle .faqask,.faqask{margin:14px 0 0;padding:14px 18px;border:1px solid var(--teal-30);background:var(--soft);border-radius:10px;color:var(--ink);font-weight:700;font-size:17px}
+.nfiles{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:10px;font-size:15px}.nfiles b{font-size:14px;color:var(--muted)}.nfiles a{font-weight:600;word-break:break-all}
 .docg{border:1px solid var(--rule);border-radius:14px;margin-top:20px;overflow:hidden}.docg h2{font-size:18px;padding:16px 20px;background:var(--soft);border-bottom:1px solid var(--rule)}.docg ul{list-style:none;margin:0;padding:0}.docg li+li{border-top:1px solid var(--rule)}.docg a,.docg li>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 20px;color:var(--ink);text-decoration:none;font-weight:600}.docg a:hover{background:var(--soft)}.docg em{flex:none;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:14px;font-weight:600;color:var(--teal)}.docg em.wait{color:var(--muted);font-weight:500}
 .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 12px}.dhead h2{font-size:24px}.dlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);font-size:15px;font-weight:600;text-decoration:none}.dlink:hover{background:var(--soft)}.dlink[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .callout{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:16px}
@@ -391,10 +394,9 @@ details.man summary{cursor:pointer;padding:14px 0;font-weight:700}
 
 <section class="view" id="v-substitution">
   <div class="wrap">
-    <div class="ptitle"><h1>공인어학성적 우수자 및 글로벌비즈니스조사 대체 제도 안내</h1><p>공인어학성적으로 GBS 교과목 수업을 대체하는 제도와, 교환학생·어학연수 이수로 글로벌비즈니스조사(Study Abroad)를 대체하는 제도입니다. 신청기간은 학기마다 바뀌니 상단의 학기 표시를 꼭 확인하세요.</p></div>
-    <div class="toc"><a href="#s-waiver">공인어학성적 우수자 수강 대체</a><a href="#s-gbr">글로벌비즈니스조사 이수 대체</a></div>
+    <div class="ptitle"><h1>공인어학성적 우수자 수강 대체 제도</h1><p>재학 중 기준 이상의 공인어학성적을 받으면 비즈니스외국어·비즈니스외국어회화를 다른 과목으로 대체 이수할 수 있습니다. 신청 기간은 학기마다 바뀌니 아래 학기 표시를 꼭 확인하세요.</p></div>
 
-    <div class="blk" id="s-waiver"><h2>1. 공인어학성적 우수자 수강 대체 제도</h2><p class="lead">재학 중 기준 이상의 공인어학성적을 받으면 비즈니스외국어·비즈니스외국어회화를 다른 과목으로 대체 이수할 수 있습니다.</p>
+    <div class="blk" id="s-waiver" style="border-bottom:0">
       <div class="term" id="wTerm"></div>
       <dl class="kv"><dt>신청 대상</dt><dd id="wTarget"></dd><dt>신청 방법</dt><dd id="wMethod"></dd><dt>첨부서류</dt><dd id="wDocs"></dd></dl>
       <ul class="notes" id="wDocNotes"></ul>
@@ -419,7 +421,14 @@ details.man summary{cursor:pointer;padding:14px 0;font-weight:700}
       <details class="man"><summary>차세대종합정보시스템 신청 방법 보기</summary><p><b>포털 경로</b>: <span id="wPortal"></span></p><ol class="notes" id="wManual" style="padding-bottom:12px"></ol></details>
     </div>
 
-    <div class="blk" id="s-gbr" style="border-bottom:0"><h2>2. 글로벌비즈니스조사 이수 대체 제도</h2><p class="lead">STUDY ABROAD 대체 장학금. 신청 학생은 아래 내용을 반드시 숙지하여 불이익이 없도록 유의하세요.</p>
+  </div>
+</section>
+
+<section class="view" id="v-gbr">
+  <div class="wrap">
+    <div class="ptitle"><h1>글로벌비즈니스조사 이수 대체 제도</h1><p>교환학생·어학연수 이수로 글로벌비즈니스조사(Study Abroad)를 대체하는 제도입니다(STUDY ABROAD 대체 장학금). 신청 학생은 아래 내용을 반드시 숙지하여 불이익이 없도록 유의하세요.</p></div>
+
+    <div class="blk" id="s-gbr" style="border-bottom:0">
       <div class="term" id="gTerm"></div>
       <h3 class="h3">신청 대상</h3><p id="gTarget" style="margin:0"></p><ul class="notes" id="gTargetNotes"></ul>
       <div class="cols" style="margin-top:8px">
@@ -568,7 +577,22 @@ $('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.i
 $('#saList').innerHTML = D.studyAbroad.map(s => `<div class="item"><b>${esc(s.name)}</b>${esc(s.text)}</div>`).join('');
 $('#saRules').innerHTML = li(D.saRules);
 const P = D.programs;
-const termBox = (p, label) => `<div class="th"><b>${p.boxTitle ? esc(p.boxTitle) : esc(p.term) + (p.round ? ' (' + esc(p.round) + ')' : '') + ' 신청기간'}</b><span>${esc(label)}</span></div><dl>${p.periods.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.periodNotes && p.periodNotes.length ? `<ul>${li(p.periodNotes)}</ul>` : ''}<div class="src">다음 일정은 학사지원팀 안내를 확인하세요.</div>`;
+// 신청·제출 기간이 모두 지나면 다음 학기(졸업 시기)로 제목을 바꾸고 일정은 "추후 안내 예정"으로 표시
+const nextTerm = t => {
+  let m = /^(\d{4})-([12])학기$/.exec(t); if (m) return m[2] === '1' ? m[1] + '-2학기' : (+m[1] + 1) + '-1학기';
+  m = /^(\d{4})년 ([28])월 졸업예정자$/.exec(t); if (m) return m[2] === '2' ? m[1] + '년 8월 졸업예정자' : (+m[1] + 1) + '년 2월 졸업예정자';
+  return '';
+};
+const expire = (p, endKey, isGrad) => {
+  const end = p[endKey]; if (!end || isNaN(new Date(end)) || new Date() <= new Date(end)) return;
+  const nt = nextTerm(p.term); if (!nt) return;
+  const label = isGrad ? '제출기한' : (p.periods && p.periods.length === 1 ? p.periods[0][0] : '신청 기간');
+  p.expired = true; p.term = nt; p.round = '';
+  if (isGrad) { p.boxTitle = nt + ' 제출기한'; p.dueStart = ''; p.dueEnd = ''; }
+  p.periods = [[label, '추후 안내 예정입니다.']]; p.periodNotes = [];
+};
+expire(P.gradSubmit, 'dueEnd', true); expire(P.waiver, 'endsAt'); expire(P.gbsResearch, 'endsAt'); expire(P.retake, 'endsAt');
+const termBox = (p, label) => `<div class="th"><b>${p.boxTitle ? esc(p.boxTitle) : esc(p.term) + (p.round ? ' (' + esc(p.round) + ')' : '') + ' 신청 기간'}</b><span>${esc(label)}</span></div><dl>${p.periods.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${p.periodNotes && p.periodNotes.length ? `<ul>${li(p.periodNotes)}</ul>` : ''}<div class="src">다음 일정은 학사지원팀 안내를 확인하세요.</div>`;
 const GS = P.gradSubmit;
 $('#gsTerm').innerHTML = termBox(GS, '아래 일정은 ' + GS.term + ' 대상입니다');
 $('#gsTarget').innerHTML = `${esc(GS.target)}<br><span class="basis">${esc(GS.targetNote)}</span>`;
@@ -777,7 +801,7 @@ $('#noticeTabs').innerHTML = tags.map(t => `<button type="button" data-t="${esc(
 function notices() {
   const q = $('#noticeQ').value.trim();
   const list = sortedNotices.filter(n => (nTag === '전체' || n.tag === nTag) && (!q || (n.title + n.body).includes(q)));
-  $('#noticeList').innerHTML = list.map(n => `<li><details class="qa" style="border:0"><summary>${noticeHead(n)}${esc(n.title)}<div class="date" style="font-weight:400">${esc(n.date)}${n.pinned ? ' · 고정' : ''}</div></summary><div><p>${nl(n.body)}</p></div></details></li>`).join('') || '<li class="empty">해당하는 공지가 없습니다.</li>';
+  $('#noticeList').innerHTML = list.map(n => `<li><details class="qa" style="border:0"><summary>${noticeHead(n)}${esc(n.title)}<div class="date" style="font-weight:400">${esc(n.date)}${n.pinned ? ' · 고정' : ''}</div></summary><div><p>${nl(n.body)}</p>${n.files && n.files.length ? `<div class="nfiles"><b>붙임</b>${n.files.map((f, i) => `<a href="files/${encodeURIComponent(f.file)}" target="_blank" rel="noopener">${n.files.length > 1 ? (i + 1) + '. ' : ''}${esc(f.name)}<span class="sr">(새 탭에서 열림)</span></a>`).join('')}</div>` : ''}</div></details></li>`).join('') || '<li class="empty">해당하는 공지가 없습니다.</li>';
 }
 $('#noticeQ').addEventListener('input', notices);
 $('#noticeTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nTag = b.dataset.t; document.querySelectorAll('#noticeTabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); notices(); });
@@ -796,16 +820,17 @@ faq();
 $('#docGroups').innerHTML = D.documents.map(g => `<section class="docg"><h2>${esc(g.group)}</h2><ul>${g.items.map(d => d.file ? `<li><a href="files/${encodeURIComponent(d.file)}" target="_blank" rel="noopener"><span>${esc(d.name)}</span><em>PDF 보기<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em><span class="sr">(새 탭에서 열림)</span></a></li>` : `<li><div><span>${esc(d.name)}</span><em class="wait">원문 준비 중</em></div></li>`).join('')}</ul></section>`).join('');
 
 // ---------- 화면 전환 ----------
-const VIEWS = ['home', 'requirements', 'calculator', 'certificates', 'departments', 'substitution', 'retake', 'notices', 'qna', 'documents'];
-const GROUP = { home: 'home', requirements: 'req', calculator: 'req', certificates: 'req', departments: 'req', substitution: 'substitution', retake: 'retake', notices: 'notices', qna: 'qna', documents: 'documents' };
-const SUB = { 'r-course': 'home', 'r-lang': 'requirements', 'r-sub': 'requirements', 'r-sa': 'home', 'r-doc': 'requirements', 'r-ex': 'home', 'common': 'home', 's-waiver': 'substitution', 's-gbr': 'substitution' };
+const VIEWS = ['home', 'requirements', 'calculator', 'certificates', 'departments', 'substitution', 'gbr', 'retake', 'notices', 'qna', 'documents'];
+const GROUP = { home: 'home', requirements: 'req', calculator: 'req', certificates: 'req', departments: 'req', substitution: 'substitution', gbr: 'substitution', retake: 'retake', notices: 'notices', qna: 'qna', documents: 'documents' };
+const SUB = { 'r-course': 'home', 'r-lang': 'requirements', 'r-sub': 'requirements', 'r-sa': 'home', 'r-doc': 'requirements', 'r-ex': 'home', 'common': 'home', 's-waiver': 'substitution', 's-gbr': 'gbr' };
 function route() {
   const h = location.hash.slice(1);
   const v = VIEWS.includes(h) ? h : SUB[h] || 'home';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('#nav a.top').forEach(a => { if (a.dataset.g === GROUP[v]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#subnav').classList.toggle('on', GROUP[v] === 'req');
-  document.querySelectorAll('#subnav a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const sg = GROUP[v]; let subOn = false;
+  document.querySelectorAll('#subnav a').forEach(a => { const show = a.dataset.sg === sg; a.hidden = !show; if (show) subOn = true; if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#subnav').classList.toggle('on', subOn);
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.dd')) document.activeElement.blur();
   const cur = $('#nav a.top[aria-current]'); if (cur && window.innerWidth < 1100) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (SUB[h]) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
