@@ -298,7 +298,7 @@ select,input[type=number],input[type=search]{width:100%;min-height:44px;padding:
 .msgs{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
 .msgs li{padding:10px 12px;border-radius:8px;background:var(--soft);margin-top:6px}
 .msgs li.warn{background:var(--accent-6);color:var(--accent);font-weight:600;border:1px solid var(--accent-35)}
-.st td.mg{vertical-align:middle;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.st td.mg{vertical-align:middle;border-left:1px solid var(--rule)}
 .st td.mgd{display:none}
 @media(max-width:600px){.st td.mgd{display:flex}.st td.mg{border-left:0;border-right:0}}
 .mbar{display:none}
@@ -578,7 +578,7 @@ function langTable(lang) {
 $('#langTabs').innerHTML = langs.map(l => `<button type="button" data-l="${esc(l)}">${esc(l)}${l === '한국어' ? ' (외국인)' : ''}</button>`).join('');
 $('#langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) langTable(b.dataset.l); });
 langTable('영어');
-$('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.item)}</td><td class="n" data-l="배점"><span class="pts">${s.score}점</span></td>${s.merge ? `<td class="mg" rowspan="${s.merge}" data-l="인정 조건">${esc(s.cond)}</td>` : s.merged ? `<td class="mgd" data-l="인정 조건">${esc(s.cond)}</td>` : `<td data-l="인정 조건">${esc(s.cond)}</td>`}<td data-l="제출서류">${esc(s.doc)}</td></tr>`).join('');
+$('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.item)}</td><td class="n" data-l="배점"><span class="pts">${s.score}점</span></td>${s.merge ? `<td class="mg" rowspan="${s.merge}" data-l="인정 조건">${esc(s.cond)}</td>` : s.merged ? `<td class="mgd" data-l="인정 조건">${esc(s.cond)}</td>` : `<td data-l="인정 조건">${esc(s.cond)}</td>`}${s.merge ? `<td class="mg" rowspan="${s.merge}" data-l="제출서류">${esc(s.doc)}</td>` : s.merged ? `<td class="mgd" data-l="제출서류">${esc(s.doc)}</td>` : `<td data-l="제출서류">${esc(s.doc)}</td>`}</tr>`).join('');
 $('#saList').innerHTML = D.studyAbroad.map(s => `<div class="item"><b>${esc(s.name)}</b>${esc(s.text)}</div>`).join('');
 $('#saRules').innerHTML = li(D.saRules);
 const P = D.programs;
