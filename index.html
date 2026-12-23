@@ -297,6 +297,10 @@ select,input[type=number],input[type=search]{width:100%;min-height:44px;padding:
 .verdict{font-weight:700;font-size:18px;margin:6px 0 0}
 .msgs{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
 .msgs li{padding:10px 12px;border-radius:8px;background:var(--soft);margin-top:6px}
+.msgs li.warn{background:var(--accent-6);color:var(--accent);font-weight:600;border:1px solid var(--accent-35)}
+.st td.mg{vertical-align:middle;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.st td.mgd{display:none}
+@media(max-width:600px){.st td.mgd{display:flex}.st td.mg{border-left:0;border-right:0}}
 .mbar{display:none}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}.mbar{display:flex;position:sticky;top:var(--hdh,0);z-index:5;justify-content:space-between;align-items:center;background:var(--band);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700}}
 @media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr) 44px}.lrow>div:nth-child(2),.lrow>div:nth-child(3){grid-column:1/2}.lrow .icon{grid-row:1;grid-column:2}}
@@ -574,7 +578,7 @@ function langTable(lang) {
 $('#langTabs').innerHTML = langs.map(l => `<button type="button" data-l="${esc(l)}">${esc(l)}${l === '한국어' ? ' (외국인)' : ''}</button>`).join('');
 $('#langTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) langTable(b.dataset.l); });
 langTable('영어');
-$('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.item)}</td><td class="n" data-l="배점"><span class="pts">${s.score}점</span></td><td data-l="인정 조건">${esc(s.cond)}</td><td data-l="제출서류">${esc(s.doc)}</td></tr>`).join('');
+$('#tSub').innerHTML = D.substitutes.map(s => `<tr><td data-l="항목">${esc(s.item)}</td><td class="n" data-l="배점"><span class="pts">${s.score}점</span></td>${s.merge ? `<td class="mg" rowspan="${s.merge}" data-l="인정 조건">${esc(s.cond)}</td>` : s.merged ? `<td class="mgd" data-l="인정 조건">${esc(s.cond)}</td>` : `<td data-l="인정 조건">${esc(s.cond)}</td>`}<td data-l="제출서류">${esc(s.doc)}</td></tr>`).join('');
 $('#saList').innerHTML = D.studyAbroad.map(s => `<div class="item"><b>${esc(s.name)}</b>${esc(s.text)}</div>`).join('');
 $('#saRules').innerHTML = li(D.saRules);
 const P = D.programs;
@@ -649,14 +653,15 @@ $('#rGrades').innerHTML = li(R.grades);
 $('#tEx').innerHTML = D.exceptions.map(x => `<tr><td data-l="대상"><b>${esc(x.who)}</b></td><td data-l="내용">${esc(x.text)}</td></tr>`).join('');
 
 // ---------- 계산기 ----------
-const state = { my: '영어', rows: [], sub: {} };
+const state = { my: '영어', rows: [], sub: {}, warnFair: false, warnIntern: false };
+const INTERN = ['i16', 'i8', 'i4'];
 const SUBS = [
   { k: 'c1', label: '자격증 1그룹', note: '개당 35점', per: 35 },
   { k: 'c2', label: '자격증 2그룹', note: '개당 18점', per: 18 },
   { k: 'c3', label: '자격증 3그룹', note: '개당 12점', per: 12 },
-  { k: 'i16', label: '재학 중 인턴십 16주', note: '건당 20점', per: 20 },
-  { k: 'i8', label: '재학 중 인턴십 8주', note: '건당 12점', per: 12 },
-  { k: 'i4', label: '재학 중 인턴십 4주', note: '건당 9점', per: 9 },
+  { k: 'i16', label: '재학 중 인턴십 16주', note: '건당 20점 (인턴십 합계 최대 3회)', per: 20 },
+  { k: 'i8', label: '재학 중 인턴십 8주', note: '건당 12점 (인턴십 합계 최대 3회)', per: 12 },
+  { k: 'i4', label: '재학 중 인턴십 4주', note: '건당 9점 (인턴십 합계 최대 3회)', per: 9 },
   { k: 'fair', label: '취업박람회 참가·취업상담', note: '회당 2점, 최대 8점(4회)', per: 2, cap: 8 },
   { k: 'start', label: '창업', note: '18점 (사업자 등록 및 영업활동)', per: 18, bool: true },
   { k: 'job', label: '취업', note: '35점 (4대 보험 가입 직장, 최대 1회)', per: 35, bool: true },
@@ -722,17 +727,19 @@ function result() {
   $('#cTotal').classList.toggle('ok', pass);
   $('#mTotal').textContent = `${total} / 35점`;
   $('#cVerdict').textContent = pass ? '합산 기준 35점을 채웠습니다.' : `35점까지 ${35 - total}점 더 필요합니다.`;
-  const m = [];
+  const m = [], w = [];
+  const cnt = {}; state.rows.forEach(r => { cnt[r.lang] = (cnt[r.lang] || 0) + 1; });
+  Object.keys(cnt).filter(l => cnt[l] > 1).forEach(l => w.push(`같은 언어(${l})의 공인어학성적은 여러 개를 제출해도 가장 높은 점수 하나만 인정됩니다.`));
+  if (state.warnFair) w.push('취업박람회 참가·취업상담은 최대 4회(8점)까지만 인정됩니다.');
+  if (state.warnIntern) w.push('재학 중 인턴십은 16주·8주·4주를 합쳐 총 3회까지만 인정됩니다.');
   if (state.my === '한국어' || best['한국어']) m.push('한국어(TOPIK)는 외국인 학생에게만 적용되며, 외국인 학생의 모국어 자격증은 인정하지 않습니다.');
-  const intern = (state.sub.i16 || 0) + (state.sub.i8 || 0) + (state.sub.i4 || 0);
-  if (intern > 3) m.push('인턴십은 최대 3회까지만 인정합니다. 인정받을 3건만 남기세요.');
   m.push('입학일 이후 취득분만 인정하며, 각 원본을 식별 번호가 보이게 PDF로 스캔해 포털에 등록합니다. MOS·ITQ는 과목이 여러 개여도 1개만 인정합니다.');
-  $('#cMsgs').innerHTML = m.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#cMsgs').innerHTML = w.map(x => `<li class="warn" role="alert">${esc(x)}</li>`).join('') + m.map(x => `<li>${esc(x)}</li>`).join('');
 }
 function example() {
   state.my = '영어';
   state.rows = [{ lang: '영어', test: '토익', level: '', score: '600' }];
-  state.sub = { c3: 1, fair: 2 };
+  state.sub = { c3: 1, fair: 2 }; state.warnFair = state.warnIntern = false;
   calc();
 }
 $('#myLang').addEventListener('change', e => { state.my = e.target.value; calc(); });
@@ -749,12 +756,20 @@ $('#langRows').addEventListener('input', e => { if (e.target.dataset.f === 'scor
 $('#langRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { state.rows.splice(+b.dataset.del, 1); calc(); } });
 $('#subRows').addEventListener('click', e => {
   const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
-  if (inc) state.sub[inc.dataset.inc] = Math.min(20, (state.sub[inc.dataset.inc] || 0) + 1);
+  if (!inc && !dec) return;
+  state.warnFair = false; state.warnIntern = false;
+  if (inc) {
+    const k = inc.dataset.inc, n = state.sub[k] || 0;
+    const intern = (state.sub.i16 || 0) + (state.sub.i8 || 0) + (state.sub.i4 || 0);
+    if (k === 'fair' && n >= 4) state.warnFair = true;          // 취업박람회·취업상담 최대 4회
+    else if (INTERN.includes(k) && intern >= 3) state.warnIntern = true;   // 인턴십 합계 최대 3회
+    else state.sub[k] = Math.min(20, n + 1);
+  }
   if (dec) state.sub[dec.dataset.dec] = Math.max(0, (state.sub[dec.dataset.dec] || 0) - 1);
-  if (inc || dec) calc();
+  calc();
 });
 $('#subRows').addEventListener('change', e => { if (e.target.dataset.s) { state.sub[e.target.dataset.s] = e.target.checked ? 1 : 0; calc(); } });
-$('#reset').addEventListener('click', () => { state.rows = [newRow(state.my)]; state.sub = {}; calc(); });
+$('#reset').addEventListener('click', () => { state.rows = [newRow(state.my)]; state.sub = {}; state.warnFair = state.warnIntern = false; calc(); });
 $('#example').addEventListener('click', example);
 example();
 
