@@ -608,7 +608,7 @@ $('#gsLang').textContent = GS.langNote;
 $('#gsCautions').innerHTML = li(GS.cautions);
 $('#gsWarn').textContent = GS.warning;
 $('#gsContact').textContent = '문의: 글로벌경영대학 학사지원팀 ' + GS.contact;
-$('#homeDeadline').textContent = `${GS.term} 제출기한: ${GS.periods[0][1]}`;
+$('#homeDeadline').textContent = `${GS.term} ${GS.round ? GS.round + ' ' : ''}제출기한: ${GS.periods[0][1]}`;
 {
   const day = d => { const [y, m, dd] = d.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, dd); };
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -617,9 +617,10 @@ $('#homeDeadline').textContent = `${GS.term} 제출기한: ${GS.periods[0][1]}`;
   const diff = (a, b) => Math.round((a - b) / 86400000);
   let big = '', head = '';
   if (start && today < start) { big = 'D-' + diff(start, today); head = '제출 시작까지'; }
-  else if (endAt && now <= endAt) { const n = diff(endDay, today); big = n === 0 ? 'D-DAY' : 'D-' + n; head = n === 0 ? '오늘 마감' : '제출 마감까지'; }
+  else if (endAt && now <= endAt) { const n = diff(endDay, today); big = n === 0 ? 'D-DAY' : 'D-' + n; head = n === 0 ? (GS.round ? '제출 오늘 마감' : '오늘 마감') : '제출 마감까지'; }
   else if (endAt) { big = '마감'; head = '제출기한이 지났습니다'; }
-  $('#dday').innerHTML = big ? `<b>${esc(big)}</b><span>${esc(GS.term)} ${esc(head)}</span><strong>${esc(GS.periods[0][1])}</strong>` : `<span>${esc(GS.term)} 제출기한</span><strong>${esc(GS.periods[0][1])}</strong>`;
+  const gt = GS.term + (GS.round ? ' ' + GS.round : '');
+  $('#dday').innerHTML = big ? `<b>${esc(big)}</b><span>${esc(gt)} ${esc(head)}</span><strong>${esc(GS.periods[0][1])}</strong>` : `<span>${esc(GS.term)} 제출기한</span><strong>${esc(GS.periods[0][1])}</strong>`;
 }
 const W = P.waiver;
 $('#wTerm').innerHTML = termBox(W, '아래 일정은 ' + W.term + ' 신청 기준입니다');
